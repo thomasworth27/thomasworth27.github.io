@@ -25,7 +25,7 @@ website:
   navbar:
     left: # left side of navbar
       - href: index.qmd               # index/home page
-        text: "My Name or Site Title" # home page title (instead of title:)
+        text: "Thomas Worth" # home page title (instead of title:)
       
       - href: now.qmd               # my now page
         text: Now                   # now page title
