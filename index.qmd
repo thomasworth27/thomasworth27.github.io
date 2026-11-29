@@ -1,5 +1,5 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Thomas Worth"       # the title of the index page
 about:
   # template types
   #template: jolla
