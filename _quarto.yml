@@ -38,22 +38,15 @@ website:
       - href: files/resume.pdf      # pdf file
         text: Resume                 # resume page title
         
-      # pages without a dropdown
-      - text: "Project Title"            # page text
-        href: pages/project/index.qmd    # projects listing page
-        
-      # pages with a dropdown
-      - text: "Project Title w/DD"       # page text
-        menu: 
-          - pages/project/page01.qmd     # the first page
-      # - pages/othername.qmd    # the second page
-
+            # project page (single page)
+      - text: "Does Money Buy Championships?"
+        href: pages/project/index.qmd
 
     right: # right side of navbar 
       - icon: github
-        href: https://mygithub.com/
+        href: https://github.com/thomasworth27
       - icon: linkedin
-        href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
+        href: https://www.linkedin.com/in/thomasworth270/
       - icon: twitter-x
         href: https://x.com/CMCnews
       - icon: bluesky

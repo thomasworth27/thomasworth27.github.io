@@ -1,135 +1,81 @@
 ---
-title: "This is the pages/project/index page title"
+title: "Does Money Buy Championships?"
+subtitle: "MLB payroll, spending efficiency, and team performance, 1985–2016"
 ---
 
-This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear. 
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-### And a code block 
-
-```{r, loading-libraries-and-functions}
-#| message: false
-#| warning: false
+```{r, setup}
 #| include: false
 
-# libraries and functions
 library(here)
-library(ggplot2) 
-library(dplyr) 
+library(ggplot2)
+library(dplyr)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
-```
 
-
-```{r, getting-data}
-#| message: false
-#| warning: false
-#| include: false
-
-# Call script to read/clean/wrangle and write data for later use 
-# if cleaning is not required remove this source() call and ensure
-# that you adjust your {here} path to read in the raw data from 
-# pages/project/data/ (not the cleaned sub-directory)
-#
-# If you are using an API call for accessing your data, your 
-# data_cleaning.R script would involve accessing the data through
-# the api and then saving it locally for reproducibility (see project
-# handout). All data are required to be saved as .Rds files for 
-# preserve space and to maintain data types (which is not true for 
-# .csv files).
-
+# rebuild cleaned data from raw .Rds files
 source(here("pages", "project", "src", "data", "data_cleaning.R"))
-
-# read data/cleaned data (produced from the above cleaning script)
-mtcars <- readRDS(here("pages", "project", "data", "cleaned", "mtcars_cleaned.Rds"))
+team_seasons <- readRDS(here("pages", "project", "data", "cleaned", "team_seasons_cleaned.Rds"))
 ```
 
+## Introduction
 
+<!-- YOUR WRITING: the question, why it matters, what the page will show -->
 
-```{r, plot-mpg-by-hp}
-#| echo: false
-#| message: false
-#| warning: false
+## Data and Approach
 
-# create plot
-# recommendation: always save plots as png so that you have an easily accessible
-# plot file available for other purpose (slide, sharing, etc.); extracting plots
-# from a webpage manually is more difficult 
-# then embed the png into the webpage 
+<!-- YOUR WRITING: Lahman data, why 1985–2016 (salaries end in 2016),
+     relative payroll = payroll / league median, CPI adjustment to 2016 dollars,
+     win % instead of wins -->
 
-p <- 
-  mtcars |>
-  ggplot(mapping = aes(
-     x = hp, 
-     y = mpg
-     )) +
-  geom_point()
-```
+# Part 1: How Has Spending Changed?
 
+<!-- PLOT (proposal #1): real payroll over time — LINE -->
+<!-- PLOT (proposal #4): spread of relative payroll by season — BOXPLOT -->
+<!-- PLOT (proposal #2): average relative payroll by franchise — BAR -->
+<!-- PLOT (proposal #5): franchise x season relative payroll — HEATMAP -->
 
-```{r, saveplot-mpg}
-#| message: false
-#| warning: false
+# Part 2: Does Spending Buy Wins?
+
+```{r, plot-payroll-vs-winpct}
 #| include: false
 
-# save the plot as a .png file using the save_plot_as_png()
+p <-
+  team_seasons |>
+  ggplot(mapping = aes(
+    x = rel_payroll,
+    y = win_pct
+  )) +
+  geom_point()
+
 save_plot_as_png(
   plot = p,
-  file_name = "mpg-by-hp.png"
+  file_name = "payroll-vs-winpct.png"
 )
 ```
 
-## Plot Header
+## Relative Payroll and Winning Percentage
 
-![Caption Text](/pages/project/figs/mpg-by-hp.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+![](/pages/project/figs/payroll-vs-winpct.png){width=80% fig-alt="ALT TEXT TO WRITE"}
 
+<!-- YOUR WRITING: 3–5 sentences for a general audience -->
 
-## Plot Explanation
+<!-- PLOT (proposal #7): win % for high vs low spenders — DENSITY -->
+<!-- PLOT (proposal #9): playoff rate by spending quintile — POINTRANGE -->
 
-Blah, blah, blah ...
+# Part 3: Who Gets the Most for Their Money?
 
+<!-- PLOT (proposal #6): residuals (actual − expected win %) — HISTOGRAM -->
+<!-- PLOT (proposal #8): residuals by spending quintile — BOXPLOT -->
+<!-- PLOT (proposal #10): biggest over/underperformers — SCATTER + LABELS -->
 
-```{r, plot-mpg-by-wt-for-cyl}
-#| echo: false
-#| message: false
-#| warning: false
+## Summary
 
-# create plot for subset
-p <- 
-  mtcars |>
-  # get only 4-6 cylinder cars
-  filter(cyl %in% 4:6) |>
-  ggplot(mapping = aes(
-    x = wt, 
-    y = mpg
-    )) +
-  geom_point()
-```
+<!-- YOUR WRITING: answer the question; what held, what didn't -->
 
-<!-- SAVE PLOT AS PNG -->
+## References
 
-```{r, saveplot-cyl-subset}
-#| message: false
-#| warning: false
-#| include: false
+<!-- Lahman package (version), SABR Lahman database, FRED CPIAUCNS,
+     design readings that guided your choices -->
 
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-wt-for-cyl.png"
-)
-```
+## Integrity Disclosure
 
-## Plot Header
-
-![Caption Text](/pages/project/figs/mpg-by-wt-for-cyl.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
-
-## Plot Explanation
-
-Blah, blah, blah ...
+<!-- YOUR WRITING: required statement, incl. AI use -->
