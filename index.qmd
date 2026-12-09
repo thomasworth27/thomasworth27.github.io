@@ -13,22 +13,40 @@ about:
   links:
     # add others
     - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
+      href: https://www.linkedin.com/in/thomasworth270/
+    - icon: github
+      href: https://github.com/thomasworth27
 
 ---
 
-I am a ... blah blah
+I'm a senior at Claremont McKenna College studying Government and Data Science. My work sits where politics, data, and technology meet. I've worked in public affairs, federal lobbying, political consultanting, and government, and I'm most interested in how technology is reshaping national security and public policy.
 
 ## Education
 
-Institution | City, State
-B.A in Degree | start - finish
+**Claremont McKenna College** | Claremont, CA  
+B.A., Government and Data Science | Expected May, 2027
+Margaret Martin Brock Fellow · NCAA Men's Baseball
 
 ## Experience
 
-Organization A | Title | start - finish
+**Actum LLC** | Junior Associate | May 2026 – Aug 2026 | New York, NY  
+Policy briefs, white papers, and research across government relations, technology, and infrastructure; supported the technology team on AI tooling
 
-Organization b | Title | start - finish
+**K&L Gates LLP** | Lloyd Meeds Public Policy Fellow | Aug 2025 – Jan 2026 | Washington, D.C.  
+Congressional research and hearing write-ups for the Public Policy Group, covering critical infrastructure, AI, emerging technology, financial services, and appropriations
+
+**City and County of Denver, Mayor's Office** | Intern | May 2025 – Aug 2025 | Denver, CO  
+Data collection and analysis for city infrastructure projects; supported an energy partnership with Xcel Energy
+
+**Hilltop Public Solutions** | Intern | May 2024 – Sep 2024 | Denver, CO  
+Campaign outreach for Denver ballot measure 2Q to fund Denver's public hospital system
+
+## Leadership
+
+**The Team** | Engaged Athlete Fellow | 2026–2027  
+One of 38 NCAA athletes nationwide selected to promote civic engagement on college campuses
+
+**Claremont McKenna Baseball** | Catchers Captain
+
+**CMC Sports Business Club** | Member
 

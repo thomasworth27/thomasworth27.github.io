@@ -1,16 +1,16 @@
 ---
-title: "This is my now.qmd page title"
+title: "Now"
+subtitle: "What I'm focused on right now"
+date: 2026-12-09
 ---
 
-This is a Quarto website.
+*Updated December 2026. A [now page](https://nownownow.com/about) is a snapshot of what I'm focused on at this point in my life.*
 
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
+- **Finishing my senior year at Claremont McKenna** and wrapping up my Government thesis on private technology firms in the Russia–Ukraine conflict.
+- **Building a data visualization project** on whether money buys success in Major League Baseball. [See the project](pages/project/index.qmd).
+- **Getting ready for the spring season** as catchers captain for Claremont McKenna baseball.
+- **Running civic engagement events on campus** as an Engaged Athlete Fellow with The Team.
+- **Keeping up my Spanish** (CEFR B2).
 
 
 [My Now page](now.qmd)

@@ -1,13 +1,18 @@
 ---
-title: "This is the about.qmd page title"
+title: "About me"
 ---
 
-This is a Quarto website.
+## What I care about
 
-## This is a header
+I came to Claremont McKenna to study government, and data science became the way I test the questions government raises. Across my schoolwork and experience, I've been drawn to the same thing: how information, institutions, and incentives shape public decisions.
 
-With content ... 
+## Interests
 
-### And a sub-header 
+- **Technology and national security.** How private companies and new technology are changing the way states fight, defend, and govern. My senior thesis looked at this through the Russia–Ukraine conflict.
+- **Civic participation.** Voter engagement, primary election reform, and the infrastructure that makes participation possible.
+- **Athletics and policy.** As a college athlete, I follow the debates over NIL policy and the role athletes can play in civic life.
+- **Telling stories with data.** Making evidence readable for a general audience, as in [my MLB payroll project](pages/project/index.qmd).
 
-And more content ... 
+## Long term
+
+I want to work at the intersection of technology and national security, moving between the public and private sectors along the way.

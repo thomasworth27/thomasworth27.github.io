@@ -23,9 +23,9 @@
   {
     "objectID": "now.html",
     "href": "now.html",
-    "title": "This is my now.qmd page title",
+    "title": "Now",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "Updated December 2026. A now page is a snapshot of what I’m focused on at this point in my life.\n\nFinishing my senior year at Claremont McKenna and wrapping up my Government thesis on private technology firms in the Russia–Ukraine conflict.\nBuilding a data visualization project on whether money buys success in Major League Baseball. See the project.\nGetting ready for the spring season as catchers captain for Claremont McKenna baseball.\nRunning civic engagement events on campus as an Engaged Athlete Fellow with The Team.\nKeeping up my Spanish (CEFR B2).\n\nMy Now page\nMy Project page\nGo back home"
   },
   {
     "objectID": "now.html#this-is-a-header",
@@ -39,28 +39,28 @@
     "href": "index.html",
     "title": "Thomas Worth",
     "section": "",
-    "text": "I am a … blah blah"
+    "text": "I’m a senior at Claremont McKenna College studying Government and Data Science. My work sits where politics, data, and technology meet. I’ve worked in public affairs, federal lobbying, political consultanting, and government, and I’m most interested in how technology is reshaping national security and public policy."
   },
   {
     "objectID": "index.html#education",
     "href": "index.html#education",
     "title": "Thomas Worth",
     "section": "Education",
-    "text": "Education\nInstitution | City, State B.A in Degree | start - finish"
+    "text": "Education\nClaremont McKenna College | Claremont, CA\nB.A., Government and Data Science | Expected May, 2027 Margaret Martin Brock Fellow · NCAA Men’s Baseball"
   },
   {
     "objectID": "index.html#experience",
     "href": "index.html#experience",
     "title": "Thomas Worth",
     "section": "Experience",
-    "text": "Experience\nOrganization A | Title | start - finish\nOrganization b | Title | start - finish"
+    "text": "Experience\nActum LLC | Junior Associate | May 2026 – Aug 2026 | New York, NY\nPolicy briefs, white papers, and research across government relations, technology, and infrastructure; supported the technology team on AI tooling\nK&L Gates LLP | Lloyd Meeds Public Policy Fellow | Aug 2025 – Jan 2026 | Washington, D.C.\nCongressional research and hearing write-ups for the Public Policy Group, covering critical infrastructure, AI, emerging technology, financial services, and appropriations\nCity and County of Denver, Mayor’s Office | Intern | May 2025 – Aug 2025 | Denver, CO\nData collection and analysis for city infrastructure projects; supported an energy partnership with Xcel Energy\nHilltop Public Solutions | Intern | May 2024 – Sep 2024 | Denver, CO\nCampaign outreach for Denver ballot measure 2Q to fund Denver’s public hospital system"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
-    "title": "This is the about.qmd page title",
+    "title": "About me",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "I came to Claremont McKenna to study government, and data science became the way I test the questions government raises. Across my schoolwork and experience, I’ve been drawn to the same thing: how information, institutions, and incentives shape public decisions."
   },
   {
     "objectID": "about.html#this-is-a-header",
@@ -103,5 +103,33 @@
     "title": "Does Money Buy Championships?",
     "section": "Integrity Disclosure",
     "text": "Integrity Disclosure"
+  },
+  {
+    "objectID": "index.html#leadership",
+    "href": "index.html#leadership",
+    "title": "Thomas Worth",
+    "section": "Leadership",
+    "text": "Leadership\nThe Team | Engaged Athlete Fellow | 2026–2027\nOne of 38 NCAA athletes nationwide selected to promote civic engagement on college campuses\nClaremont McKenna Baseball | Catchers Captain\nCMC Sports Business Club | Member"
+  },
+  {
+    "objectID": "about.html#what-i-care-about",
+    "href": "about.html#what-i-care-about",
+    "title": "About me",
+    "section": "",
+    "text": "I came to Claremont McKenna to study government, and data science became the way I test the questions government raises. Across my schoolwork and experience, I’ve been drawn to the same thing: how information, institutions, and incentives shape public decisions."
+  },
+  {
+    "objectID": "about.html#interests",
+    "href": "about.html#interests",
+    "title": "About me",
+    "section": "Interests",
+    "text": "Interests\n\nTechnology and national security. How private companies and new technology are changing the way states fight, defend, and govern. My senior thesis looked at this through the Russia–Ukraine conflict.\nCivic participation. Voter engagement, primary election reform, and the infrastructure that makes participation possible.\nAthletics and policy. As a college athlete, I follow the debates over NIL policy and the role athletes can play in civic life.\nTelling stories with data. Making evidence readable for a general audience, as in my MLB payroll project."
+  },
+  {
+    "objectID": "about.html#long-term",
+    "href": "about.html#long-term",
+    "title": "About me",
+    "section": "Long term",
+    "text": "Long term\nI want to work at the intersection of technology and national security, moving between the public and private sectors along the way."
   }
 ]
