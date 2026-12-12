@@ -169,44 +169,155 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="data-and-approach" class="level2">
 <h2 class="anchored" data-anchor-id="data-and-approach">Data and Approach</h2>
-<!-- YOUR WRITING: Lahman data, why 1985–2016 (salaries end in 2016),
-     relative payroll = payroll / league median, CPI adjustment to 2016 dollars,
-     win % instead of wins -->
+<!-- YOUR WRITING: Lahman data; why 1985–2016 (salaries end in 2016);
+     relative payroll = team payroll / league median payroll that season;
+     real payroll in 2016 dollars (CPI-U); win % instead of wins -->
 </section>
 <section id="part-1-how-has-spending-changed" class="level1">
 <h1>Part 1: How Has Spending Changed?</h1>
-<!-- PLOT (proposal #1): real payroll over time — LINE -->
-<!-- PLOT (proposal #4): spread of relative payroll by season — BOXPLOT -->
-<!-- PLOT (proposal #2): average relative payroll by franchise — BAR -->
-<!-- PLOT (proposal #5): franchise x season relative payroll — HEATMAP -->
+<section id="spending-grew-fivefold-and-the-gap-between-teams-grew-with-it" class="level2">
+<h2 class="anchored" data-anchor-id="spending-grew-fivefold-and-the-gap-between-teams-grew-with-it">Spending Grew Fivefold, and the Gap Between Teams Grew With It</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This graph shows every MLB team’s payroll from 1985 to 2016, adjusted for inflation, to see how much spending changed and whether every team kept pace.</p>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../pages/project/figs/real-payroll-over-time.png" class="img-fluid figure-img" style="width:90.0%" alt="Line chart of MLB team payrolls from 1985 to 2016 in inflation-adjusted 2016 dollars. Each franchise is a thin gray line, and a thick black line shows the league median, which rises from about 22 million dollars in 1985 to about 122 million in 2016, with slower growth from 2004 to 2013. Three teams are highlighted. The New York Yankees, in navy, pull far above every other team after 2000 and peak at 256 million in 2005. The Boston Red Sox, in red, usually sit second. The Tampa Bay Rays, in navy, start in 1998 and usually stay well below the median. The gray lines start bunched together in the 1980s and spread far apart by the 2000s."></p>
+<figcaption>Figure 1. Team payrolls in 2016 dollars, 1985–2016. Gray lines are individual franchises; the black line is the league median.</figcaption>
+</figure>
+</div>
+<p><strong>What it shows.</strong> In 1985, the typical MLB team spent about $22 million on players in today’s dollars. By 2016, that figure was about $122 million, more than five times as much, even after adjusting for inflation. Most of that growth came in two bursts: a steady climb through the 1990s and early 2000s, and a sharp jump after 2013. In between, from 2004 to 2013, the median grew only about 16%.</p>
+<p>The bigger story is the spread. In 1985, team payrolls ranged from about $10 million to $33 million. By 2005, they ranged from about $37 million to $256 million. The Yankees broke away first, peaking at $256 million in 2005, roughly three times what the typical team spent. The Rays, who entered the league in 1998, usually spent well below the median and in 7 of their 19 seasons spent less than half of it. The gray line that leaps toward the Yankees in 2013 is the Los Angeles Dodgers, whose payroll jumped to $230 million after a change in ownership.</p>
+<p><strong>How to read it.</strong> Each thin gray line is one franchise’s payroll over time, in 2016 dollars so that seasons can be compared fairly. The thick black line is the league median, the team right in the middle each season. Three franchises are colored and labeled: the two biggest spenders (Yankees and Red Sox) and the smallest (Rays). Lines that start partway through belong to expansion teams that joined the league in 1993 or 1998.</p>
+<p><strong>Design choices.</strong> A line chart fits because the question is about change over time, and lines encourage readers to see a continuous trend (Zacks &amp; Tversky, 1999). Showing all 30 teams as faint gray lines lets readers see the overall spread at a glance without tracking any single team (Szafir et al., 2016), while the thicker median line gives them one clear summary to follow. Only three teams get color, and each is labeled at the end of its line instead of in a legend, so readers don’t have to look back and forth (Huestegge &amp; Philipp, 2011). Without that highlighting, most readers would miss how far the Yankees pulled away (Boger et al., 2021). The y-axis starts at zero, so the height of each line is an honest picture of how much teams spent (Pandey et al., 2015).</p>
+</section>
+<section id="the-extremes-pulled-apart-mostly-at-the-bottom" class="level2">
+<h2 class="anchored" data-anchor-id="the-extremes-pulled-apart-mostly-at-the-bottom">The Extremes Pulled Apart, Mostly at the Bottom</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This graph shows how spread out team payrolls were in each season, to see whether the gap between big and small spenders grew over time.</p>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../pages/project/figs/payroll-spread-by-season.png" class="img-fluid figure-img" style="width:90.0%" alt="Box plot with one gray box per season from 1985 to 2016, showing each team's payroll relative to that season's league median on a log scale from one-quarter to three times the median. A dashed line marks the league median at 1x. The boxes get somewhat taller after the late 1990s. Five dots sit far above the boxes: four New York Yankees seasons between 2005 and 2015, topped by 2005 at 3.15 times the median, and one Los Angeles Dodgers season in 2015. Twenty-three dots sit below the boxes, mostly Montreal Expos, Florida and Miami Marlins, Houston Astros, and Pittsburgh Pirates seasons. The lowest are the 2006 Florida Marlins and 2013 Houston Astros, each at about one-fifth of the median."></p>
+<figcaption>Figure 2. Team payrolls relative to each season’s league median, 1985–2016, on a log scale. Boxes show the middle half of teams; dots are unusually high or low spenders.</figcaption>
+</figure>
+</div>
+<p><strong>What it shows.</strong> Spending inequality grew, but not evenly. The middle half of teams stayed fairly close together: in a typical season, the team at the top of the box spent about 1.4 times what the team at the bottom spent in 1985–1995, and about 1.6 times by 2006–2016. The real change happened at the edges. The gap between each season’s highest and lowest payroll roughly doubled, from about 3.5 times in 1985–1995 to about 7 times in 2006–2016.</p>
+<p>Most of that stretching came from the bottom. Of the 28 unusual seasons marked as dots, 23 were teams spending far below the median, and only 5 were far above it. The low spenders were mostly the same handful of franchises: the Expos, Marlins, Astros, and Pirates each show up three or four times. At their lowest, the 2006 Marlins and 2013 Astros spent about one-fifth of what the typical team spent. At the top, the story is almost entirely one team. The Yankees account for four of the five high outliers, peaking at 3.15 times the median in 2005, and they spent at least twice the median in 13 different seasons. Only three other franchises ever reached that level, the Red Sox, Dodgers, and Phillies, and none did it more than twice.</p>
+<p><strong>How to read it.</strong> Each box is one season. The middle line of every box sits at 1×, the league median, because each team’s payroll is measured relative to that season’s typical team. That’s why the middle lines never move. Pay attention to the height of the boxes and the length of the whiskers instead: taller boxes mean the middle half of teams spent more differently from each other. Dots are seasons far outside the normal range, colored in each team’s own color, with the three most extreme labeled. The vertical axis uses a log scale, so spending half the median (½×) sits exactly as far below the dashed line as spending double (2×) sits above it.</p>
+<p><strong>Design choices.</strong> A box plot condenses each season’s 26 to 30 teams into one shape, letting readers compare the spread across 32 seasons at a glance instead of reading 900 separate points (Szafir et al., 2016). The log scale matters here. On a regular scale, a team spending three times the median would look far more extreme than one spending a third of it, even though both are equally far from typical. Squeezing one side and stretching the other is the kind of distortion that changes what readers conclude (Pandey et al., 2015). The subtitle and axis labels (½×, 1×, 2×) explain the scale in plain terms so readers don’t need to know what a logarithm is (Nobre et al., 2024). Boxes are a neutral gray so that the only color on the chart belongs to the outliers, which are the part readers would otherwise overlook (Boger et al., 2021). Labeling the three most extreme seasons by name, in addition to coloring them, makes them easier to identify and remember (Borkin et al., 2015).</p>
+</section>
+<section id="the-yankees-spent-in-a-league-of-their-own" class="level2">
+<h2 class="anchored" data-anchor-id="the-yankees-spent-in-a-league-of-their-own">The Yankees Spent in a League of Their Own</h2>
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>This graph ranks all 30 franchises by how much they typically spent compared with the rest of the league, to see which teams were consistent big spenders and which were consistent penny-pinchers.</p>
+</div>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../pages/project/figs/franchise-avg-payroll.png" class="img-fluid figure-img" style="width:85.0%" alt="Horizontal bar chart ranking all 30 MLB franchises by average payroll relative to the league median from 1985 to 2016, with each bar in the team's primary color and a dashed line at 1x marking the league median. The New York Yankees lead at 1.89 times the median, well ahead of the Boston Red Sox at 1.46 and the Los Angeles Dodgers at 1.41. Sixteen franchises average above the median and fourteen below. The lowest are the Pittsburgh Pirates at 0.69, the Florida and Miami Marlins at 0.64, and the Tampa Bay Rays at 0.62."></p>
+<figcaption>Figure 3. Each franchise’s average payroll relative to the league median across its seasons, 1985–2016, ranked from highest to lowest.</figcaption>
+</figure>
+</div>
+<p><strong>What it shows.</strong> Over 32 seasons, the Yankees spent an average of 1.89 times what the typical team spent, far ahead of everyone else. The next two, the Red Sox (1.46×) and the Dodgers (1.41×), form a clear second tier. After that, the drop-off is gradual: the 4th-place Mets averaged 1.26×, and the next dozen teams all sit between 1.0× and 1.2×. Sixteen franchises averaged above the median and fourteen below, so the league is split almost evenly, but the gap between the two ends is wide. The Yankees’ average was about three times the Rays’ (0.62×), the lowest in the league.</p>
+<p>The bottom of the list is mostly teams with long stretches of tight budgets: the Rays, Marlins, Pirates, and Expos. The Expos are a good example of how an average can hide a story. In Montreal, from 1985 to 2004, the franchise averaged just 0.62× the median, as low as the Rays. After moving to Washington and becoming the Nationals, it averaged 0.92×, close to a typical team. Many of the highest spenders play in the country’s biggest cities (New York, Boston, Los Angeles, Chicago), though this data doesn’t measure market size directly.</p>
+<p><strong>How to read it.</strong> Each bar is one franchise’s average payroll across all of its seasons, measured relative to the league median, where 1× means “spent the same as the typical team that year.” A bar reaching 1.5× means the team spent 50% more than the typical team in an average season. The dashed line marks the median. Bars are sorted from highest to lowest. Relocated franchises appear under combined names, such as Montreal Expos / Washington Nationals. The Rays and Diamondbacks (19 seasons, starting in 1998) and the Rockies and Marlins (24 seasons, starting in 1993) have shorter histories than the other teams.</p>
+<p><strong>Design choices.</strong> A ranked bar chart is one of the most accurate ways to compare amounts, because readers judge bar length against a shared baseline very precisely (Heer &amp; Bostock, 2010). The bars start at zero so that length matches value. A bar chart with a cut-off baseline can make small differences look dramatic (Pandey et al., 2015). Sorting the bars from highest to lowest makes the ranking the first thing readers notice (Fygenson et al., 2023). The dashed median line splits the chart into above-average and below-average spenders without readers needing to read the axis. Each bar uses its team’s own color so that baseball fans can find their team quickly. The team names on the axis do the real work of identification, so the chart stays readable for anyone who doesn’t know team colors.</p>
+</section>
+<section id="spending-by-franchise-and-season" class="level2">
+<h2 class="anchored" data-anchor-id="spending-by-franchise-and-season">Spending by Franchise and Season</h2>
+<p><img src="../../pages/project/figs/payroll-heatmap.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: one tile per franchise-season, colored by relative
+     payroll. Look for franchises that stay high or low, and ones that
+     change spending eras. -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
 </section>
 <section id="part-2-does-spending-buy-wins" class="level1">
 <h1>Part 2: Does Spending Buy Wins?</h1>
 <section id="relative-payroll-and-winning-percentage" class="level2">
 <h2 class="anchored" data-anchor-id="relative-payroll-and-winning-percentage">Relative Payroll and Winning Percentage</h2>
 <p><img src="../../pages/project/figs/payroll-vs-winpct.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
-<!-- YOUR WRITING: 3–5 sentences for a general audience -->
-<!-- PLOT (proposal #7): win % for high vs low spenders — DENSITY -->
-<!-- PLOT (proposal #9): playoff rate by spending quintile — POINTRANGE -->
+<!-- WHAT IT SHOWS: each point is one team-season; x = relative payroll,
+     y = win %. Look at the slope and how scattered the points are around it. -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
+<section id="win-percentage-highest-vs.-lowest-spenders" class="level2">
+<h2 class="anchored" data-anchor-id="win-percentage-highest-vs.-lowest-spenders">Win Percentage: Highest vs.&nbsp;Lowest Spenders</h2>
+<p><img src="../../pages/project/figs/winpct-high-vs-low.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: distribution of win % for the top 20% and bottom 20%
+     of payrolls each season. Look at how far apart the peaks are and how
+     much the curves overlap. -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
+<section id="are-big-spenders-more-likely-to-make-the-playoffs" class="level2">
+<h2 class="anchored" data-anchor-id="are-big-spenders-more-likely-to-make-the-playoffs">Are Big Spenders More Likely to Make the Playoffs?</h2>
+<p><img src="../../pages/project/figs/playoff-rate-by-quintile.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: share of teams in each spending quintile (1 = lowest,
+     5 = highest) that made the playoffs, with 95% confidence intervals.
+     1994 excluded. Playoff field grew from 4 to 8 to 10 teams over the
+     period. -->
+<!-- YOUR WRITING: 3–5 sentences -->
 </section>
 </section>
 <section id="part-3-who-gets-the-most-for-their-money" class="level1">
 <h1>Part 3: Who Gets the Most for Their Money?</h1>
-<!-- PLOT (proposal #6): residuals (actual − expected win %) — HISTOGRAM -->
-<!-- PLOT (proposal #8): residuals by spending quintile — BOXPLOT -->
-<!-- PLOT (proposal #10): biggest over/underperformers — SCATTER + LABELS -->
+<section id="beating-or-missing-payroll-expectations" class="level2">
+<h2 class="anchored" data-anchor-id="beating-or-missing-payroll-expectations">Beating (or Missing) Payroll Expectations</h2>
+<p><img src="../../pages/project/figs/residual-histogram.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: residual = actual win % minus the win % expected from
+     relative payroll. Above 0 = won more than payroll predicted. Look at
+     the spread: how far teams typically land from expectations. -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
+<section id="efficiency-across-spending-levels" class="level2">
+<h2 class="anchored" data-anchor-id="efficiency-across-spending-levels">Efficiency Across Spending Levels</h2>
+<p><img src="../../pages/project/figs/residual-by-quintile.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: residuals for each spending quintile (1 = lowest,
+     5 = highest). Compare the medians and spreads: are any spending
+     levels consistently more or less efficient? -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
+<section id="the-biggest-overachievers-and-underachievers" class="level2">
+<h2 class="anchored" data-anchor-id="the-biggest-overachievers-and-underachievers">The Biggest Overachievers and Underachievers</h2>
+<p><img src="../../pages/project/figs/over-underperformers.png" class="img-fluid" style="width:80.0%" alt="ALT TEXT TO WRITE"></p>
+<!-- WHAT IT SHOWS: every team-season's relative payroll vs. residual;
+     the 5 best and 5 worst residuals are labeled. Upper left = cheap teams
+     that won big; lower right = expensive teams that disappointed. -->
+<!-- YOUR WRITING: 3–5 sentences -->
+</section>
 <section id="summary" class="level2">
 <h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <!-- YOUR WRITING: answer the question; what held, what didn't -->
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<!-- Lahman package (version), SABR Lahman database, FRED CPIAUCNS,
-     design readings that guided your choices -->
+<!-- Lahman R package (version 14.0-0), SABR Lahman Baseball Database,
+     FRED CPIAUCNS (U.S. Bureau of Labor Statistics), design readings -->
 </section>
 <section id="integrity-disclosure" class="level2">
 <h2 class="anchored" data-anchor-id="integrity-disclosure">Integrity Disclosure</h2>
-<!-- YOUR WRITING: required statement, incl. AI use -->
+<!-- YOUR WRITING: required statement, including AI use -->
 
 
 </section>

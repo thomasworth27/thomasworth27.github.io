@@ -9,6 +9,7 @@ subtitle: "MLB payroll, spending efficiency, and team performance, 1985–2016"
 library(here)
 library(ggplot2)
 library(dplyr)
+library(mlbplotR)
 source(here("pages", "project", "src", "functions", "save_plot_as_png.R"))
 
 # rebuild cleaned data from raw .Rds files
@@ -22,21 +23,442 @@ team_seasons <- readRDS(here("pages", "project", "data", "cleaned", "team_season
 
 ## Data and Approach
 
-<!-- YOUR WRITING: Lahman data, why 1985–2016 (salaries end in 2016),
-     relative payroll = payroll / league median, CPI adjustment to 2016 dollars,
-     win % instead of wins -->
+<!-- YOUR WRITING: Lahman data; why 1985–2016 (salaries end in 2016);
+     relative payroll = team payroll / league median payroll that season;
+     real payroll in 2016 dollars (CPI-U); win % instead of wins -->
 
 # Part 1: How Has Spending Changed?
 
-<!-- PLOT (proposal #1): real payroll over time — LINE -->
-<!-- PLOT (proposal #4): spread of relative payroll by season — BOXPLOT -->
-<!-- PLOT (proposal #2): average relative payroll by franchise — BAR -->
-<!-- PLOT (proposal #5): franchise x season relative payroll — HEATMAP -->
+```{r, plot-real-payroll-over-time}
+#| include: false
+
+# league median real payroll by season
+league_median <-
+  team_seasons |>
+  group_by(yearID) |>
+  summarise(median_real_payroll_mil = median(real_payroll_mil))
+
+# pick franchises to highlight: 2 highest and 1 lowest average relative payroll
+franchise_avg_rel <-
+  team_seasons |>
+  group_by(franchID, team_abbr) |>
+  summarise(avg_rel_payroll = mean(rel_payroll), .groups = "drop") |>
+  arrange(desc(avg_rel_payroll))
+
+highlight_abbr <- c(
+  head(franchise_avg_rel$team_abbr, 2),   # top 2 spenders
+  tail(franchise_avg_rel$team_abbr, 1)    # lowest spender
+)
+
+highlight_lines <-
+  team_seasons |>
+  filter(team_abbr %in% highlight_abbr)
+
+# label positions: each highlighted team's final season
+team_labels <-
+  highlight_lines |>
+  group_by(team_abbr) |>
+  filter(yearID == max(yearID)) |>
+  ungroup()
+
+median_label <-
+  league_median |>
+  filter(yearID == max(yearID))
+
+p <-
+  ggplot() +
+  # context: every franchise in gray
+  geom_line(
+    data = team_seasons,
+    mapping = aes(x = yearID, y = real_payroll_mil, group = franchID),
+    color = "gray80",
+    linewidth = 0.4
+  ) +
+  # highlighted franchises in team colors
+  geom_line(
+    data = highlight_lines,
+    mapping = aes(x = yearID, y = real_payroll_mil, group = franchID, color = team_abbr),
+    linewidth = 0.4
+  ) +
+  # league median
+  geom_line(
+    data = league_median,
+    mapping = aes(x = yearID, y = median_real_payroll_mil),
+    color = "black",
+    linewidth = 0.8
+  ) +
+  # direct labels at line ends (no legend)
+  geom_text(
+    data = team_labels,
+    mapping = aes(x = yearID, y = real_payroll_mil, label = name, color = team_abbr),
+    hjust = 0,
+    nudge_x = 0.4,
+    size = 3.2
+  ) +
+  geom_text(
+    data = median_label,
+    mapping = aes(x = yearID, y = median_real_payroll_mil),
+    label = "League median",
+    hjust = 0,
+    nudge_x = 0.4,
+    size = 3.2,
+    fontface = "bold"
+  ) +
+  scale_color_mlb() +
+  scale_x_continuous(
+    breaks = seq(1985, 2015, 5),
+    expand = expansion(mult = c(0.01, 0.28))   # room on the right for labels
+  ) +
+  labs(
+    title    = "MLB Team Payrolls, 1985–2016",          # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Payrolls adjusted for inflation to 2016 dollars.",
+    x        = "Season",
+    y        = "Team payroll in millions (2016)",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0); CPI-U, U.S. Bureau of Labor Statistics via FRED"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position  = "none",
+    panel.grid.minor = element_blank(),
+    plot.title       = element_text(face = "bold"),
+    plot.caption     = element_text(color = "gray40", hjust = 0)
+  )
+
+save_plot_as_png(plot = p, file_name = "real-payroll-over-time.png")
+```
+
+## Spending Grew Fivefold, and the Gap Between Teams Grew With It
+
+::: {.callout-note appearance="simple" icon=false}
+This graph shows every MLB team's payroll from 1985 to 2016, adjusted for inflation, to see how much spending changed and whether every team kept pace.
+:::
+
+![Figure 1. Team payrolls in 2016 dollars, 1985–2016. Gray lines are individual franchises; the black line is the league median.](/pages/project/figs/real-payroll-over-time.png){width=90% fig-alt="Line chart of MLB team payrolls from 1985 to 2016 in inflation-adjusted 2016 dollars. Each franchise is a thin gray line, and a thick black line shows the league median, which rises from about 22 million dollars in 1985 to about 122 million in 2016, with slower growth from 2004 to 2013. Three teams are highlighted. The New York Yankees, in navy, pull far above every other team after 2000 and peak at 256 million in 2005. The Boston Red Sox, in red, usually sit second. The Tampa Bay Rays, in navy, start in 1998 and usually stay well below the median. The gray lines start bunched together in the 1980s and spread far apart by the 2000s."}
+
+**What it shows.** In 1985, the typical MLB team spent about $22 million on players in today's dollars. By 2016, that figure was about $122 million, more than five times as much, even after adjusting for inflation. Most of that growth came in two bursts: a steady climb through the 1990s and early 2000s, and a sharp jump after 2013. In between, from 2004 to 2013, the median grew only about 16%.
+
+The bigger story is the spread. In 1985, team payrolls ranged from about $10 million to $33 million. By 2005, they ranged from about $37 million to $256 million. The Yankees broke away first, peaking at $256 million in 2005, roughly three times what the typical team spent. The Rays, who entered the league in 1998, usually spent well below the median and in 7 of their 19 seasons spent less than half of it. The gray line that leaps toward the Yankees in 2013 is the Los Angeles Dodgers, whose payroll jumped to $230 million after a change in ownership.
+
+**How to read it.** Each thin gray line is one franchise's payroll over time, in 2016 dollars so that seasons can be compared fairly. The thick black line is the league median, the team right in the middle each season. Three franchises are colored and labeled: the two biggest spenders (Yankees and Red Sox) and the smallest (Rays). Lines that start partway through belong to expansion teams that joined the league in 1993 or 1998.
+
+**Design choices.** A line chart fits because the question is about change over time, and lines encourage readers to see a continuous trend (Zacks & Tversky, 1999). Showing all 30 teams as faint gray lines lets readers see the overall spread at a glance without tracking any single team (Szafir et al., 2016), while the thicker median line gives them one clear summary to follow. Only three teams get color, and each is labeled at the end of its line instead of in a legend, so readers don't have to look back and forth (Huestegge & Philipp, 2011). Without that highlighting, most readers would miss how far the Yankees pulled away (Boger et al., 2021). The y-axis starts at zero, so the height of each line is an honest picture of how much teams spent (Pandey et al., 2015).
+
+```{r, plot-payroll-spread-by-season}
+#| include: false
+
+# outliers: same 1.5 x IQR rule ggplot uses, applied on the log scale
+payroll_outliers <-
+  team_seasons |>
+  group_by(yearID) |>
+  mutate(
+    log_rel    = log10(rel_payroll),
+    q1         = quantile(log_rel, 0.25),
+    q3         = quantile(log_rel, 0.75),
+    iqr        = q3 - q1,
+    is_outlier = log_rel > q3 + 1.5 * iqr | log_rel < q1 - 1.5 * iqr
+  ) |>
+  ungroup() |>
+  filter(is_outlier)
+
+# label the highest outlier and the two lowest
+high_label <-
+  payroll_outliers |>
+  slice_max(log_rel, n = 1) |>
+  mutate(hjust = 0)                      # text to the right of the dot
+
+low_labels <-
+  payroll_outliers |>
+  slice_min(log_rel, n = 2) |>
+  arrange(yearID) |>
+  mutate(hjust = c(1, 0))                # earlier one to the left, later one to the right
+
+outlier_labels <-
+  bind_rows(high_label, low_labels) |>
+  mutate(
+    label   = paste(name, yearID),
+    label_x = yearID + if_else(hjust == 0, 0.6, -0.6)
+  )
+
+p <-
+  team_seasons |>
+  ggplot(mapping = aes(
+    x = yearID,
+    y = rel_payroll,
+    group = yearID
+  )) +
+  # league median reference line, stopping before the label
+  annotate(
+    "segment",
+    x = 1984.5, xend = 2016.5,
+    y = 1, yend = 1,
+    linetype = "dashed", color = "gray40"
+  ) +
+  # boxes: gray, thin median line, built-in outlier dots turned off
+  geom_boxplot(
+    fill = "gray90",
+    color = "gray40",
+    outlier.shape = NA,
+    fatten = 1,
+    width = 0.7
+  ) +
+# outliers in team colors, centered on their season; transparency shows overlaps
+  geom_point(
+    data = payroll_outliers,
+    mapping = aes(fill = team_abbr),
+    shape = 21,
+    color = "white",
+    stroke = 0.5,
+    size = 2.4,
+    alpha = 0.75
+  ) +
+  # labels for the selected outliers
+  geom_text(
+    data = outlier_labels,
+    mapping = aes(x = label_x, label = label, color = team_abbr, hjust = hjust),
+    size = 3.2
+  ) +
+  annotate(
+    "text",
+    x = 2016.9, y = 1,
+    label = "League median",
+    hjust = 0, size = 3.2, fontface = "bold"
+  ) +
+  scale_fill_mlb() +
+  scale_color_mlb() +
+  scale_y_log10(
+    breaks = c(0.25, 0.5, 1, 2, 3),
+    labels = c("¼×", "½×", "1×", "2×", "3×")
+  ) +
+  scale_x_continuous(
+    breaks = seq(1985, 2015, 5),
+    expand = expansion(mult = c(0.01, 0.2))   # more room on the right for labels
+  ) +
+  labs(
+    title    = "How Unequal Was MLB Spending Each Season?",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Each box shows the middle half of teams that season. Dots are unusually high or low spenders.\nLog scale: equal distances show equal ratios (½× and 2× are equally far from the median).",
+    x        = "Season",
+    y        = "Payroll relative to league median",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position  = "none",
+    panel.grid.minor = element_blank(),
+    plot.title       = element_text(face = "bold"),
+    plot.caption     = element_text(color = "gray40", hjust = 0)
+  )
+
+save_plot_as_png(plot = p, file_name = "payroll-spread-by-season.png")
+```
+
+
+## The Extremes Pulled Apart, Mostly at the Bottom
+
+::: {.callout-note appearance="simple" icon=false}
+This graph shows how spread out team payrolls were in each season, to see whether the gap between big and small spenders grew over time.
+:::
+
+![Figure 2. Team payrolls relative to each season's league median, 1985–2016, on a log scale. Boxes show the middle half of teams; dots are unusually high or low spenders.](/pages/project/figs/payroll-spread-by-season.png){width=90% fig-alt="Box plot with one gray box per season from 1985 to 2016, showing each team's payroll relative to that season's league median on a log scale from one-quarter to three times the median. A dashed line marks the league median at 1x. The boxes get somewhat taller after the late 1990s. Five dots sit far above the boxes: four New York Yankees seasons between 2005 and 2015, topped by 2005 at 3.15 times the median, and one Los Angeles Dodgers season in 2015. Twenty-three dots sit below the boxes, mostly Montreal Expos, Florida and Miami Marlins, Houston Astros, and Pittsburgh Pirates seasons. The lowest are the 2006 Florida Marlins and 2013 Houston Astros, each at about one-fifth of the median."}
+
+**What it shows.** Spending inequality grew, but not evenly. The middle half of teams stayed fairly close together: in a typical season, the team at the top of the box spent about 1.4 times what the team at the bottom spent in 1985–1995, and about 1.6 times by 2006–2016. The real change happened at the edges. The gap between each season's highest and lowest payroll roughly doubled, from about 3.5 times in 1985–1995 to about 7 times in 2006–2016.
+
+Most of that stretching came from the bottom. Of the 28 unusual seasons marked as dots, 23 were teams spending far below the median, and only 5 were far above it. The low spenders were mostly the same handful of franchises: the Expos, Marlins, Astros, and Pirates each show up three or four times. At their lowest, the 2006 Marlins and 2013 Astros spent about one-fifth of what the typical team spent. At the top, the story is almost entirely one team. The Yankees account for four of the five high outliers, peaking at 3.15 times the median in 2005, and they spent at least twice the median in 13 different seasons. Only three other franchises ever reached that level, the Red Sox, Dodgers, and Phillies, and none did it more than twice.
+
+**How to read it.** Each box is one season. The middle line of every box sits at 1×, the league median, because each team's payroll is measured relative to that season's typical team. That's why the middle lines never move. Pay attention to the height of the boxes and the length of the whiskers instead: taller boxes mean the middle half of teams spent more differently from each other. Dots are seasons far outside the normal range, colored in each team's own color, with the three most extreme labeled. The vertical axis uses a log scale, so spending half the median (½×) sits exactly as far below the dashed line as spending double (2×) sits above it.
+
+**Design choices.** A box plot condenses each season's 26 to 30 teams into one shape, letting readers compare the spread across 32 seasons at a glance instead of reading 900 separate points (Szafir et al., 2016). The log scale matters here. On a regular scale, a team spending three times the median would look far more extreme than one spending a third of it, even though both are equally far from typical. Squeezing one side and stretching the other is the kind of distortion that changes what readers conclude (Pandey et al., 2015). The subtitle and axis labels (½×, 1×, 2×) explain the scale in plain terms so readers don't need to know what a logarithm is (Nobre et al., 2024). Boxes are a neutral gray so that the only color on the chart belongs to the outliers, which are the part readers would otherwise overlook (Boger et al., 2021). Labeling the three most extreme seasons by name, in addition to coloring them, makes them easier to identify and remember (Borkin et al., 2015).
+
+```{r, plot-franchise-avg-payroll}
+#| include: false
+
+# average relative payroll per franchise
+franchise_avg <-
+  team_seasons |>
+  group_by(franchID, team_abbr) |>
+  summarise(avg_rel_payroll = mean(rel_payroll), .groups = "drop")
+
+# readable franchise names: 2016 name, combined for relocated franchises
+franchise_names <-
+  team_seasons |>
+  filter(yearID == max(yearID)) |>
+  select(franchID, name) |>
+  mutate(franchise_label = case_when(
+    franchID == "WSN" ~ "Montreal Expos / Washington Nationals",
+    franchID == "FLA" ~ "Florida / Miami Marlins",
+    franchID == "ANA" ~ "Los Angeles Angels",
+    TRUE              ~ name
+  ))
+
+franchise_avg <-
+  franchise_avg |>
+  left_join(franchise_names, by = "franchID")
+
+p <-
+  franchise_avg |>
+  ggplot(mapping = aes(
+    x = avg_rel_payroll,
+    y = reorder(franchise_label, avg_rel_payroll),
+    fill = team_abbr
+  )) +
+  geom_col(width = 0.75) +
+  # league median reference line
+  geom_vline(xintercept = 1, linetype = "dashed", color = "gray30") +
+  annotate(
+    "text",
+    x = 1.03, y = 1.5,
+    label = "League median",
+    hjust = 0, size = 3.2, fontface = "bold"
+  ) +
+  scale_fill_mlb() +
+  scale_x_continuous(
+    labels = function(x) paste0(x, "×"),
+    expand = expansion(mult = c(0, 0.05))     # bars start exactly at 0
+  ) +
+  labs(
+    title    = "Which Franchises Spent the Most?",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Average payroll relative to the league median across each franchise's seasons, 1985–2016",
+    x        = "Average payroll relative to league median",
+    y        = NULL,
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.major.y  = element_blank(),
+    panel.grid.minor    = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"              # title/subtitle start at the image's left edge
+  )
+
+# taller image so each franchise name has more room
+save_plot_as_png(plot = p, file_name = "franchise-avg-payroll.png", height = 7)
+```
+
+
+## The Yankees Spent in a League of Their Own
+
+::: {.callout-note appearance="simple" icon=false}
+This graph ranks all 30 franchises by how much they typically spent compared with the rest of the league, to see which teams were consistent big spenders and which were consistent penny-pinchers.
+:::
+
+![Figure 3. Each franchise's average payroll relative to the league median across its seasons, 1985–2016, ranked from highest to lowest.](/pages/project/figs/franchise-avg-payroll.png){width=85% fig-alt="Horizontal bar chart ranking all 30 MLB franchises by average payroll relative to the league median from 1985 to 2016, with each bar in the team's primary color and a dashed line at 1x marking the league median. The New York Yankees lead at 1.89 times the median, well ahead of the Boston Red Sox at 1.46 and the Los Angeles Dodgers at 1.41. Sixteen franchises average above the median and fourteen below. The lowest are the Pittsburgh Pirates at 0.69, the Florida and Miami Marlins at 0.64, and the Tampa Bay Rays at 0.62."}
+
+**What it shows.** Over 32 seasons, the Yankees spent an average of 1.89 times what the typical team spent, far ahead of everyone else. The next two, the Red Sox (1.46×) and the Dodgers (1.41×), form a clear second tier. After that, the drop-off is gradual: the 4th-place Mets averaged 1.26×, and the next dozen teams all sit between 1.0× and 1.2×. Sixteen franchises averaged above the median and fourteen below, so the league is split almost evenly, but the gap between the two ends is wide. The Yankees' average was about three times the Rays' (0.62×), the lowest in the league.
+
+The bottom of the list is mostly teams with long stretches of tight budgets: the Rays, Marlins, Pirates, and Expos. The Expos are a good example of how an average can hide a story. In Montreal, from 1985 to 2004, the franchise averaged just 0.62× the median, as low as the Rays. After moving to Washington and becoming the Nationals, it averaged 0.92×, close to a typical team. Many of the highest spenders play in the country's biggest cities (New York, Boston, Los Angeles, Chicago), though this data doesn't measure market size directly.
+
+**How to read it.** Each bar is one franchise's average payroll across all of its seasons, measured relative to the league median, where 1× means "spent the same as the typical team that year." A bar reaching 1.5× means the team spent 50% more than the typical team in an average season. The dashed line marks the median. Bars are sorted from highest to lowest. Relocated franchises appear under combined names, such as Montreal Expos / Washington Nationals. The Rays and Diamondbacks (19 seasons, starting in 1998) and the Rockies and Marlins (24 seasons, starting in 1993) have shorter histories than the other teams.
+
+**Design choices.** A ranked bar chart is one of the most accurate ways to compare amounts, because readers judge bar length against a shared baseline very precisely (Heer & Bostock, 2010). The bars start at zero so that length matches value. A bar chart with a cut-off baseline can make small differences look dramatic (Pandey et al., 2015). Sorting the bars from highest to lowest makes the ranking the first thing readers notice (Fygenson et al., 2023). The dashed median line splits the chart into above-average and below-average spenders without readers needing to read the axis. Each bar uses its team's own color so that baseball fans can find their team quickly. The team names on the axis do the real work of identification, so the chart stays readable for anyone who doesn't know team colors.
+
+```{r, plot-payroll-heatmap}
+#| include: false
+
+# reuses franchise_avg (names + averages) from the franchise bar chart chunk,
+# so rows match that plot's order
+heatmap_data <-
+  team_seasons |>
+  left_join(
+    franchise_avg |> select(franchID, franchise_label, avg_rel_payroll),
+    by = "franchID"
+  ) |>
+  mutate(log2_rel = log2(rel_payroll))   # log scale: ½× and 2× equally far from 1×
+
+# symmetric color limits so 1× (log2 = 0) sits exactly at the white midpoint
+color_limit <- max(abs(heatmap_data$log2_rel))
+
+p <-
+  heatmap_data |>
+  ggplot(mapping = aes(
+    x = yearID,
+    y = reorder(franchise_label, avg_rel_payroll),
+    fill = log2_rel
+  )) +
+  geom_tile() +
+  scale_fill_gradient2(
+    low      = "#2166AC",    # blue: below median
+    mid      = "#F7F7F7",    # near-white: league median
+    high     = "#B2182B",    # red: above median
+    midpoint = 0,
+    limits   = c(-color_limit, color_limit),
+    breaks   = log2(c(0.25, 0.5, 1, 2, 3)),
+    labels   = c("¼×", "½×", "1×", "2×", "3×"),
+    name     = "Payroll vs.\nleague median"
+  ) +
+  scale_x_continuous(
+    breaks = seq(1985, 2015, 5),
+    expand = c(0, 0)
+  ) +
+  scale_y_discrete(expand = c(0, 0)) +   # no padding above/below the rows
+  coord_fixed(ratio = 1) +               # 1 season wide = 1 row tall, so cells are square
+  guides(fill = guide_colorbar(barheight = 12)) +
+  labs(
+    title    = "Spending by Franchise and Season",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Each tile is one team-season, colored by payroll relative to that season's league median",
+    x        = "Season",
+    y        = NULL,
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    panel.background    = element_rect(fill = "gray80", color = NA),   # gray = no data
+    panel.grid          = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "payroll-heatmap.png", height = 8, width = 9)
+```
+
+## Spending by Franchise and Season
+
+![](/pages/project/figs/payroll-heatmap.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: one tile per franchise-season, colored by relative
+     payroll. Look for franchises that stay high or low, and ones that
+     change spending eras. -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
 
 # Part 2: Does Spending Buy Wins?
 
 ```{r, plot-payroll-vs-winpct}
 #| include: false
+
+# a few notable team-seasons, chosen from the data
+best_record <-
+  team_seasons |>
+  slice_max(win_pct, n = 1, with_ties = FALSE) |>
+  mutate(hjust = 0, label_y = win_pct)                  # label to the right
+
+worst_record <-
+  team_seasons |>
+  slice_min(win_pct, n = 1, with_ties = FALSE) |>
+  mutate(hjust = 1, label_y = win_pct)                  # label to the left
+
+top_payroll <-
+  team_seasons |>
+  slice_max(rel_payroll, n = 1, with_ties = FALSE) |>
+  mutate(hjust = 1, label_y = win_pct - 0.025)          # label below and to the left
+
+cheap_winner <-
+  team_seasons |>
+  filter(rel_payroll < 0.75) |>
+  slice_max(win_pct, n = 1, with_ties = FALSE) |>
+  mutate(hjust = 0, label_y = win_pct)                  # label to the right
+
+scatter_labels <-
+  bind_rows(best_record, worst_record, top_payroll, cheap_winner) |>
+  distinct(yearID, teamID, .keep_all = TRUE) |>         # in case one season fits two categories
+  mutate(
+    label   = paste(name, yearID),
+    label_x = rel_payroll + if_else(hjust == 0, 0.05, -0.05)
+  )
+
+# baseball-style win % labels (.500 instead of 0.5)
+baseball_pct <- function(x) sub("^0", "", sprintf("%.3f", x))
 
 p <-
   team_seasons |>
@@ -44,28 +466,534 @@ p <-
     x = rel_payroll,
     y = win_pct
   )) +
-  geom_point()
+  # reference lines: league median payroll and an even record
+  geom_hline(yintercept = 0.5, color = "gray50", linetype = "dashed") +
+  geom_vline(xintercept = 1,   color = "gray50", linetype = "dashed") +
+  # all team-seasons in gray
+  geom_point(color = "gray60", alpha = 0.6, size = 1.6) +
+  # highlighted seasons in team colors
+  geom_point(
+    data = scatter_labels,
+    mapping = aes(color = team_abbr),
+    size = 2.8
+  ) +
+  # labels with a white box so they read over the points
+  geom_label(
+    data = scatter_labels,
+    mapping = aes(x = label_x, y = label_y, label = label, color = team_abbr, hjust = hjust),
+    fill = "white",
+    alpha = 0.85,
+    label.size = 0,
+    size = 3.2
+  ) +
+  # reference line labels
+  annotate(
+    "text",
+    x = 1.03, y = 0.30,
+    label = "League median payroll",
+    hjust = 0, size = 3, color = "gray30"
+  ) +
+  annotate(
+    "text",
+    x = max(team_seasons$rel_payroll), y = 0.503,
+    label = ".500 (even record)",
+    hjust = 1, vjust = 0, size = 3, color = "gray30"
+  ) +
+  scale_color_mlb() +
+  scale_x_continuous(labels = function(x) paste0(x, "×")) +
+  scale_y_continuous(labels = baseball_pct) +
+  labs(
+    title    = "Relative Payroll and Winning Percentage",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Each point is one team-season, 1985–2016",
+    x        = "Payroll relative to league median",
+    y        = "Winning percentage",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.minor    = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
 
-save_plot_as_png(
-  plot = p,
-  file_name = "payroll-vs-winpct.png"
-)
+save_plot_as_png(plot = p, file_name = "payroll-vs-winpct.png")
 ```
 
 ## Relative Payroll and Winning Percentage
 
 ![](/pages/project/figs/payroll-vs-winpct.png){width=80% fig-alt="ALT TEXT TO WRITE"}
 
-<!-- YOUR WRITING: 3–5 sentences for a general audience -->
+<!-- WHAT IT SHOWS: each point is one team-season; x = relative payroll,
+     y = win %. Look at the slope and how scattered the points are around it. -->
 
-<!-- PLOT (proposal #7): win % for high vs low spenders — DENSITY -->
-<!-- PLOT (proposal #9): playoff rate by spending quintile — POINTRANGE -->
+<!-- YOUR WRITING: 3–5 sentences -->
+
+```{r, plot-winpct-high-vs-low}
+#| include: false
+
+# top and bottom 20% of payrolls each season
+density_data <-
+  team_seasons |>
+  filter(spend_quintile %in% c(1, 5)) |>
+  mutate(spend_group = if_else(
+    spend_quintile == 5,
+    "Top 20% of payrolls",
+    "Bottom 20% of payrolls"
+  ))
+
+# smoothing level used for the curves (above 1 = smoother than default)
+smooth_adjust <- 1.3
+
+# median win % per group, for the dashed lines
+group_medians <-
+  density_data |>
+  group_by(spend_group) |>
+  summarise(median_win = median(win_pct)) |>
+  mutate(label = paste("Median", sub("^0", "", sprintf("%.3f", median_win))))
+
+# peak of each curve, for placing the group labels directly on the curves
+curve_peaks <-
+  density_data |>
+  group_by(spend_group) |>
+  summarise(
+    peak_x = density(win_pct, adjust = smooth_adjust)$x[which.max(density(win_pct, adjust = smooth_adjust)$y)],
+    peak_y = max(density(win_pct, adjust = smooth_adjust)$y)
+  )
+
+group_colors <- c(
+  "Bottom 20% of payrolls" = "#2166AC",   # blue: low spenders (matches heatmap)
+  "Top 20% of payrolls"    = "#B2182B"    # red: high spenders (matches heatmap)
+)
+
+baseball_pct <- function(x) sub("^0", "", sprintf("%.3f", x))
+
+p <-
+  density_data |>
+  ggplot(mapping = aes(
+    x = win_pct,
+    fill = spend_group,
+    color = spend_group
+  )) +
+  # even record reference line (faint)
+  geom_vline(xintercept = 0.5, color = "gray60", linetype = "dotted") +
+  geom_density(alpha = 0.3, linewidth = 0.8, adjust = smooth_adjust) +
+  # median lines and values
+  geom_vline(
+    data = group_medians,
+    mapping = aes(xintercept = median_win, color = spend_group),
+    linetype = "dashed"
+  ) +
+  geom_text(
+    data = group_medians,
+    mapping = aes(x = median_win, y = 0.4, label = label, color = spend_group),
+    inherit.aes = FALSE,
+    angle = 90, vjust = -0.5, hjust = 0, size = 3
+  ) +
+  # group labels at each curve's peak (no legend)
+  geom_text(
+    data = curve_peaks,
+    mapping = aes(x = peak_x, y = peak_y, label = spend_group, color = spend_group),
+    inherit.aes = FALSE,
+    vjust = -0.6, size = 3.4, fontface = "bold"
+  ) +
+  scale_fill_manual(values = group_colors) +
+  scale_color_manual(values = group_colors) +
+  scale_x_continuous(labels = baseball_pct) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +   # room above peaks for labels
+  labs(
+    title    = "Win Percentage: Highest vs. Lowest Spenders",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Distribution of winning percentage for each season's top and bottom 20% of payrolls, 1985–2016.\nTaller = more common. Dotted line = .500 (even record).",
+    x        = "Winning percentage",
+    y        = NULL,
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    axis.text.y         = element_blank(),
+    panel.grid.major.y  = element_blank(),
+    panel.grid.minor    = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "winpct-high-vs-low.png")
+```
+
+## Win Percentage: Highest vs. Lowest Spenders
+
+![](/pages/project/figs/winpct-high-vs-low.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: distribution of win % for the top 20% and bottom 20%
+     of payrolls each season. Look at how far apart the peaks are and how
+     much the curves overlap. -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
+
+```{r, plot-playoff-rate-by-quintile}
+#| include: false
+
+playoff_rates <-
+  team_seasons |>
+  filter(yearID != 1994) |>                 # no postseason in 1994
+  group_by(spend_quintile) |>
+  summarise(
+    n            = n(),
+    playoff_rate = mean(made_playoffs),
+    se           = sqrt(playoff_rate * (1 - playoff_rate) / n),
+    lower        = pmax(0, playoff_rate - 1.96 * se),  # 95% confidence interval
+    upper        = playoff_rate + 1.96 * se
+  ) |>
+  mutate(quintile_label = factor(
+    spend_quintile,
+    levels = 1:5,
+    labels = c("Lowest\n20%", "Low-middle\n20%", "Middle\n20%", "High-middle\n20%", "Highest\n20%")
+  ))
+
+# overall playoff rate across all teams, for the reference line
+overall_rate <-
+  team_seasons |>
+  filter(yearID != 1994) |>
+  summarise(rate = mean(made_playoffs)) |>
+  pull(rate)
+
+# blue (low spenders) to red (high spenders), matching the heatmap and density plot
+quintile_colors <- c("#2166AC", "#67A9CF", "#888888", "#EF8A62", "#B2182B")
+
+p <-
+  playoff_rates |>
+  ggplot(mapping = aes(
+    x = quintile_label,
+    y = playoff_rate,
+    ymin = lower,
+    ymax = upper,
+    color = quintile_label
+  )) +
+  # overall rate reference line
+  geom_hline(yintercept = overall_rate, linetype = "dashed", color = "gray50") +
+  annotate(
+    "text",
+    x = 0.6, y = overall_rate,
+    label = sprintf("All teams: %.0f%%", overall_rate * 100),
+    hjust = 0, vjust = -0.6, size = 3, color = "gray30"
+  ) +
+  geom_pointrange(linewidth = 1, size = 0.8) +
+  # rate printed next to each point
+  geom_text(
+    mapping = aes(label = sprintf("%.0f%%", playoff_rate * 100)),
+    hjust = -0.6, size = 3.4
+  ) +
+  scale_color_manual(values = quintile_colors) +
+  scale_x_discrete() +                      # FIX: x-axis is categories, so x = 0.6 above works
+  scale_y_continuous(
+    labels = function(y) paste0(y * 100, "%"),
+    limits = c(0, NA),
+    expand = expansion(mult = c(0, 0.05))
+  ) +
+  labs(
+    title    = "Are Big Spenders More Likely to Make the Playoffs?",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Share of teams in each payroll group that made the postseason, 1985–2016 (1994 excluded: no postseason).\nVertical lines show 95% confidence intervals: the range the true rate plausibly falls in.",
+    x        = "Payroll group (within each season)",
+    y        = "Made the playoffs",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.minor    = element_blank(),
+    panel.grid.major.x  = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "playoff-rate-by-quintile.png")
+```
+
+## Are Big Spenders More Likely to Make the Playoffs?
+
+![](/pages/project/figs/playoff-rate-by-quintile.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: share of teams in each spending quintile (1 = lowest,
+     5 = highest) that made the playoffs, with 95% confidence intervals.
+     1994 excluded. Playoff field grew from 4 to 8 to 10 teams over the
+     period. -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
 
 # Part 3: Who Gets the Most for Their Money?
 
-<!-- PLOT (proposal #6): residuals (actual − expected win %) — HISTOGRAM -->
-<!-- PLOT (proposal #8): residuals by spending quintile — BOXPLOT -->
-<!-- PLOT (proposal #10): biggest over/underperformers — SCATTER + LABELS -->
+```{r, plot-residual-histogram}
+#| include: false
+
+# residual in wins over a 162-game season (easier to read than win %)
+residual_data <-
+  team_seasons |>
+  mutate(
+    residual_wins = residual * 162,
+    result = if_else(residual_wins >= 0, "Beat", "Missed")
+  )
+
+# middle half of teams (25th to 75th percentile)
+middle_half <- quantile(residual_data$residual_wins, c(0.25, 0.75))
+
+# tallest bar height, for placing the tail labels (same 2-win bins as the plot)
+bin_breaks <- seq(
+  2 * floor(min(residual_data$residual_wins) / 2),
+  2 * ceiling(max(residual_data$residual_wins) / 2),
+  by = 2
+)
+max_count <- max(hist(residual_data$residual_wins, breaks = bin_breaks, plot = FALSE)$counts)
+
+# muted teal = beat payroll expectations, muted orange = missed (used for all residual plots)
+result_colors <- c("Beat" = "#6BAAA3", "Missed" = "#E2A66B")
+
+# proper minus signs and plus signs on numbers
+signed <- function(x) ifelse(x > 0, paste0("+", x), sub("-", "\u2212", as.character(x)))
+
+p <-
+  residual_data |>
+  ggplot(mapping = aes(x = residual_wins, fill = result)) +
+  # shaded band: middle half of teams
+  annotate(
+    "rect",
+    xmin = middle_half[1], xmax = middle_half[2],
+    ymin = -Inf, ymax = Inf,
+    fill = "gray92"
+  ) +
+  geom_histogram(binwidth = 2, boundary = 0, color = "white") +
+  # zero line: exactly as payroll predicted
+  geom_vline(xintercept = 0, linetype = "dashed", color = "gray20") +
+  annotate(
+    "text",
+    x = -0.5, y = Inf,
+    label = "As payroll\npredicted",
+    hjust = 1, vjust = 1.3, size = 3.2, fontface = "bold", color = "gray20"
+  ) +
+  # middle-half label, just right of the shaded band
+  annotate(
+    "text",
+    x = middle_half[2] + 1.5, y = Inf,
+    label = paste0("Middle half of teams:\n",
+                   signed(round(middle_half[1])), " to ", signed(round(middle_half[2])), " wins"),
+    hjust = 0, vjust = 1.3, size = 3.2, color = "gray30"
+  ) +
+  # tail labels (dark gray, no color)
+  annotate(
+    "text",
+    x = -24, y = max_count * 0.55,
+    label = "Won fewer than\npayroll predicted",
+    color = "gray20", size = 3.3, fontface = "bold"
+  ) +
+  annotate(
+    "text",
+    x = 24, y = max_count * 0.55,
+    label = "Won more than\npayroll predicted",
+    color = "gray20", size = 3.3, fontface = "bold"
+  ) +
+  scale_fill_manual(values = result_colors) +
+  scale_x_continuous(labels = signed) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +   # room above bars for labels
+  labs(
+    title    = "Beating (or Missing) Payroll Expectations",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Wins above or below what each team's relative payroll predicted, per 162 games, 1985–2016",
+    x        = "Wins above (+) or below (\u2212) payroll expectation",
+    y        = "Team-seasons",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.minor    = element_blank(),
+    panel.grid.major.x  = element_blank(),
+    axis.title.y        = element_text(margin = margin(r = 8)),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "residual-histogram.png")
+```
+
+## Beating (or Missing) Payroll Expectations
+
+![](/pages/project/figs/residual-histogram.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: residual = actual win % minus the win % expected from
+     relative payroll. Above 0 = won more than payroll predicted. Look at
+     the spread: how far teams typically land from expectations. -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
+
+```{r, plot-residual-by-quintile}
+#| include: false
+
+quintile_names <- c("Lowest\n20%", "Low-middle\n20%", "Middle\n20%", "High-middle\n20%", "Highest\n20%")
+
+box_data <-
+  team_seasons |>
+  mutate(residual_wins = residual * 162)
+
+# outliers: standard 1.5 x IQR rule within each payroll group
+box_outliers <-
+  box_data |>
+  group_by(spend_quintile) |>
+  mutate(
+    q1  = quantile(residual_wins, 0.25),
+    q3  = quantile(residual_wins, 0.75),
+    iqr = q3 - q1
+  ) |>
+  filter(residual_wins > q3 + 1.5 * iqr | residual_wins < q1 - 1.5 * iqr) |>
+  # alternate label sides within each group so close labels don't collide
+  arrange(residual_wins, .by_group = TRUE) |>
+  mutate(side = if_else(row_number() %% 2 == 1, "right", "left")) |>
+  ungroup() |>
+  mutate(
+    label   = paste(name, yearID),
+    x_pos   = spend_quintile + if_else(side == "right", 0.05, -0.05),  # dot shifted slightly
+    label_x = x_pos + if_else(side == "right", 0.07, -0.07),
+    hjust   = if_else(side == "right", 0, 1)
+  )
+
+signed <- function(x) ifelse(x > 0, paste0("+", x), sub("-", "\u2212", as.character(x)))
+
+p <-
+  box_data |>
+  ggplot(mapping = aes(x = spend_quintile, y = residual_wins)) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "gray40") +
+  geom_boxplot(
+    mapping = aes(group = spend_quintile),
+    fill = "gray90", color = "gray40", outlier.shape = NA, width = 0.6
+  ) +
+  # outliers in team colors
+  geom_point(
+    data = box_outliers,
+    mapping = aes(x = x_pos, color = team_abbr),
+    size = 2.6
+  ) +
+  # outlier names, alternating sides
+  geom_text(
+    data = box_outliers,
+    mapping = aes(x = label_x, label = label, hjust = hjust),
+    size = 3, color = "gray20"
+  ) +
+  # zero-line label at the right end, past the last box
+  annotate(
+    "text",
+    x = 5.4, y = 0,
+    label = "As payroll\npredicted",
+    hjust = 0, size = 3, color = "gray30"
+  ) +
+  scale_color_mlb() +
+  scale_x_continuous(
+    breaks = 1:5,
+    labels = quintile_names,
+    expand = expansion(add = c(0.6, 1))   # extra room on the right
+  ) +
+  scale_y_continuous(labels = signed) +
+  labs(
+    title    = "Efficiency Across Spending Levels",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Wins above or below payroll expectation (per 162 games), by payroll group within each season.\n1985–2016. Boxes show the middle half of teams; dots are unusual seasons.",
+    x        = "Payroll group (within each season)",
+    y        = "Wins above (+) or below (\u2212) expectation",
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.minor    = element_blank(),
+    panel.grid.major.x  = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "residual-by-quintile.png")
+```
+
+## Efficiency Across Spending Levels
+
+![](/pages/project/figs/residual-by-quintile.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: residuals for each spending quintile (1 = lowest,
+     5 = highest). Compare the medians and spreads: are any spending
+     levels consistently more or less efficient? -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
+
+```{r, plot-over-underperformers}
+#| include: false
+
+# 8 best and 8 worst team-seasons against payroll expectations
+extremes <-
+  team_seasons |>
+  mutate(residual_wins = residual * 162) |>
+  filter(min_rank(desc(residual_wins)) <= 8 | min_rank(residual_wins) <= 8) |>
+  mutate(
+    result = if_else(residual_wins >= 0, "Beat", "Missed"),
+    label  = sprintf("%s %d (%.1f× payroll)", name, yearID, rel_payroll),
+    label  = reorder(label, residual_wins)
+  )
+
+result_colors <- c("Beat" = "#6BAAA3", "Missed" = "#E2A66B")
+signed <- function(x) ifelse(x > 0, paste0("+", x), sub("-", "\u2212", as.character(x)))
+
+p <-
+  extremes |>
+  ggplot(mapping = aes(x = residual_wins, y = label, color = result)) +
+  geom_vline(xintercept = 0, color = "gray40") +
+  # line from 0 to each team's result
+  geom_segment(
+    mapping = aes(x = 0, xend = residual_wins, yend = label),
+    linewidth = 1
+  ) +
+  geom_point(size = 3) +
+  # value next to each dot, on the outside
+  geom_text(
+    mapping = aes(
+      label = signed(round(residual_wins)),
+      hjust = if_else(residual_wins > 0, -0.5, 1.5)
+    ),
+    size = 3.2,
+    color = "gray20"
+  ) +
+  scale_color_manual(values = result_colors) +
+  scale_x_continuous(
+    labels = signed,
+    expand = expansion(mult = 0.15)   # room for the value labels
+  ) +
+  labs(
+    title    = "The Biggest Overachievers and Underachievers",   # PLACEHOLDER: rewrite as your takeaway
+    subtitle = "Team-seasons that beat or missed their payroll expectation by the most wins (per 162 games), 1985–2016",
+    x        = "Wins above (+) or below (\u2212) payroll expectation",
+    y        = NULL,
+    caption  = "Source: Lahman Baseball Database (Lahman R package, v14.0-0)"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position     = "none",
+    panel.grid.minor    = element_blank(),
+    panel.grid.major.y  = element_blank(),
+    plot.title          = element_text(face = "bold"),
+    plot.caption        = element_text(color = "gray40", hjust = 0),
+    plot.title.position = "plot"
+  )
+
+save_plot_as_png(plot = p, file_name = "over-underperformers.png", height = 6)
+```
+
+## The Biggest Overachievers and Underachievers
+
+![](/pages/project/figs/over-underperformers.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+
+<!-- WHAT IT SHOWS: every team-season's relative payroll vs. residual;
+     the 5 best and 5 worst residuals are labeled. Upper left = cheap teams
+     that won big; lower right = expensive teams that disappointed. -->
+
+<!-- YOUR WRITING: 3–5 sentences -->
 
 ## Summary
 
@@ -73,9 +1001,9 @@ save_plot_as_png(
 
 ## References
 
-<!-- Lahman package (version), SABR Lahman database, FRED CPIAUCNS,
-     design readings that guided your choices -->
+<!-- Lahman R package (version 14.0-0), SABR Lahman Baseball Database,
+     FRED CPIAUCNS (U.S. Bureau of Labor Statistics), design readings -->
 
 ## Integrity Disclosure
 
-<!-- YOUR WRITING: required statement, incl. AI use -->
+<!-- YOUR WRITING: required statement, including AI use -->

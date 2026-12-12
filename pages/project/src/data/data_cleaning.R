@@ -2,7 +2,8 @@
 # Script Name: data_cleaning.R
 # Author: Thomas Worth
 # Purpose: One row per team per season: payroll (nominal, real, relative),
-#          win %, playoffs, World Series, and payroll-expected win %.
+#          win %, playoffs, World Series, payroll-expected win %, and a team
+#          abbreviation matching {mlbplotR} for team colors.
 ################################################################################
 library(dplyr)
 library(here)
@@ -19,7 +20,12 @@ payroll <-
   salaries |>
   filter(salary > 0) |>                       # drop two known $0 data errors
   group_by(yearID, teamID) |>
-  summarise(payroll = sum(as.numeric(salary)), .groups = "drop")
+  summarise(
+    payroll   = sum(as.numeric(salary)),
+    n_players = n(),
+    .groups = "drop"
+  ) |>
+  filter(n_players >= 15)                     # drop 3 incomplete 1987 records (4–9 players listed)
 
 ################################################################################
 # yearly CPI = average of the 12 monthly values
@@ -40,7 +46,21 @@ team_seasons <-
   select(yearID, teamID, franchID, name, W, L, DivWin, WCWin, WSWin) |>
   left_join(payroll, by = c("yearID", "teamID")) |>
   left_join(cpi,     by = "yearID") |>
+  filter(!is.na(payroll)) |>                   # removes the team-seasons dropped above
   mutate(
+    team_abbr = case_when(                     # match {mlbplotR} abbreviations for team colors
+      franchID == "ANA" ~ "LAA",
+      franchID == "ARI" ~ "AZ",
+      franchID == "CHW" ~ "CWS",
+      franchID == "FLA" ~ "MIA",
+      franchID == "KCR" ~ "KC",
+      franchID == "SDP" ~ "SD",
+      franchID == "SFG" ~ "SF",
+      franchID == "TBD" ~ "TB",
+      franchID == "WSN" ~ "WSH",
+      franchID == "OAK" ~ "ATH",
+      TRUE              ~ franchID
+    ),
     win_pct          = W / (W + L),
     made_playoffs    = DivWin %in% "Y" | WCWin %in% "Y",  # %in% handles NA in pre-1995 WCWin
     won_ws           = WSWin %in% "Y",

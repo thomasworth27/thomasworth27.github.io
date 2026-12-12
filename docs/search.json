@@ -25,14 +25,35 @@
     "href": "now.html",
     "title": "Now",
     "section": "",
-    "text": "Updated December 2026. A now page is a snapshot of what I’m focused on at this point in my life.\n\nFinishing my senior year at Claremont McKenna and wrapping up my Government thesis on private technology firms in the Russia–Ukraine conflict.\nBuilding a data visualization project on whether money buys success in Major League Baseball. See the project.\nGetting ready for the spring season as catchers captain for Claremont McKenna baseball.\nRunning civic engagement events on campus as an Engaged Athlete Fellow with The Team.\nKeeping up my Spanish (CEFR B2).\n\nMy Now page\nMy Project page\nGo back home"
+    "text": "What I’m focused on right now. Last updated December 2026. A now page is a snapshot of what someone is focused on at this point in their life."
   },
   {
-    "objectID": "now.html#this-is-a-header",
-    "href": "now.html#this-is-a-header",
-    "title": "This is my now.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nMy Now page\nMy Project page\nGo back home"
+    "objectID": "now.html#building",
+    "href": "now.html#building",
+    "title": "Now",
+    "section": "Building",
+    "text": "Building\n\nThis website. I’m finishing Does Money Buy Championships?, a data visualization project on whether payroll turns into wins, playoff spots, and titles in Major League Baseball."
+  },
+  {
+    "objectID": "now.html#studying",
+    "href": "now.html#studying",
+    "title": "Now",
+    "section": "Studying",
+    "text": "Studying\n\nWrapping up my Government senior thesis on private tech companies in the Russia–Ukraine war. More on that on my About page.\nFinishing my senior year at Claremont McKenna."
+  },
+  {
+    "objectID": "now.html#on-the-field",
+    "href": "now.html#on-the-field",
+    "title": "Now",
+    "section": "On the field",
+    "text": "On the field\n\nGetting ready for spring as a catcher for CMS baseball."
+  },
+  {
+    "objectID": "now.html#off-the-field",
+    "href": "now.html#off-the-field",
+    "title": "Now",
+    "section": "Off the field",
+    "text": "Off the field\n\nRunning civic engagement events on campus as a fellow with The Team.\nKeeping up my Spanish (CEFR B2).\n\n\nMy project · About me · Back home"
   },
   {
     "objectID": "index.html",
@@ -56,18 +77,60 @@
     "text": "Experience\nActum LLC | Junior Associate | May 2026 – Aug 2026 | New York, NY\nPolicy briefs, white papers, and research across government relations, technology, and infrastructure; supported the technology team on AI tooling\nK&L Gates LLP | Lloyd Meeds Public Policy Fellow | Aug 2025 – Jan 2026 | Washington, D.C.\nCongressional research and hearing write-ups for the Public Policy Group, covering critical infrastructure, AI, emerging technology, financial services, and appropriations\nCity and County of Denver, Mayor’s Office | Intern | May 2025 – Aug 2025 | Denver, CO\nData collection and analysis for city infrastructure projects; supported an energy partnership with Xcel Energy\nHilltop Public Solutions | Intern | May 2024 – Sep 2024 | Denver, CO\nCampaign outreach for Denver ballot measure 2Q to fund Denver’s public hospital system"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About me",
-    "section": "",
-    "text": "I came to Claremont McKenna to study government, and data science became the way I test the questions government raises. Across my schoolwork and experience, I’ve been drawn to the same thing: how information, institutions, and incentives shape public decisions."
+    "objectID": "index.html#leadership",
+    "href": "index.html#leadership",
+    "title": "Thomas Worth",
+    "section": "Leadership",
+    "text": "Leadership\nThe Team | Engaged Athlete Fellow | 2026–2027\nOne of 38 NCAA athletes nationwide selected to promote civic engagement on college campuses\nClaremont McKenna Baseball | Catchers Captain\nCMC Sports Business Club | Member"
   },
   {
-    "objectID": "about.html#this-is-a-header",
-    "href": "about.html#this-is-a-header",
-    "title": "This is the about.qmd page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …"
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I grew up in Denver, Colorado, where I played baseball at Northfield High School before heading west to Claremont McKenna. I’m now a senior double majoring in Government and Data Science, and a catcher for Claremont-Mudd-Scripps baseball. Catching is probably the best training I’ve had for my other interests: you spend every pitch reading the situation, tracking a lot of moving parts, and making a call."
+  },
+  {
+    "objectID": "about.html#my-senior-thesis",
+    "href": "about.html#my-senior-thesis",
+    "title": "About",
+    "section": "My Senior Thesis",
+    "text": "My Senior Thesis\nMy senior thesis, Private Digital Infrastructure and State Control of Force in the Russia–Ukraine Conflict, 2014–2026, looks at something that barely existed a decade ago: private tech companies acting as players in a war. In the Russia–Ukraine conflict, firms have provided things like satellite internet, cloud services, and cyber defense that used to be the job of governments. I’m not trying to argue whether that’s good or bad. I’m trying to map who these companies are, what they actually did, and what the big debates around them are. It’s the question that got me hooked on where technology and national security meet."
+  },
+  {
+    "objectID": "about.html#a-few-things-ive-built",
+    "href": "about.html#a-few-things-ive-built",
+    "title": "About",
+    "section": "A few things I’ve built",
+    "text": "A few things I’ve built\n\nDoes Money Buy Championships? My data visualization project on whether spending more on players actually buys wins, playoff spots, and titles in Major League Baseball from 1985 to 2016. Short answer: it helps, but less than you’d think.\nTracking COVID on Twitter. For a big data course, I used MapReduce to process a year of geotagged 2020 tweets and chart how coronavirus-related hashtags spread across countries and languages. See it here on GitHub\nSpying from space. For a course on technology and international politics, I wrote a research paper on U.S. reconnaissance satellites during the Cold War and how they changed what states could know about each other."
+  },
+  {
+    "objectID": "about.html#the-team",
+    "href": "about.html#the-team",
+    "title": "About",
+    "section": "The Team",
+    "text": "The Team\nThis year I’m an Engaged Athlete Fellow with The Team, one of 38 NCAA athletes in the 2026–27 cohort. The Team is a nonpartisan nonprofit that works to make civic engagement part of college athletics. Their mission is to develop teammates, inspire leaders, and empower citizens. College athletes are some of the most visible people on campus, and the fellowship is about using that platform. For me, that’s meant hosting voter registration and civic education events at CMS."
+  },
+  {
+    "objectID": "about.html#what-i-care-about",
+    "href": "about.html#what-i-care-about",
+    "title": "About",
+    "section": "What I care about",
+    "text": "What I care about\n\nTechnology and national security. How private companies and new technology are changing the way states fight, defend, and govern.\nCivic participation. Voter engagement, primary election reform, and the systems that make participation easy or hard.\nAthletics and policy. As a college athlete, I follow the NIL debates closely, along with the role athletes can play off the field.\nMaking data readable. A good chart should make sense to someone who’s never taken a stats class."
+  },
+  {
+    "objectID": "about.html#where-im-headed",
+    "href": "about.html#where-im-headed",
+    "title": "About",
+    "section": "Where I’m headed",
+    "text": "Where I’m headed\nLong term, I want to work at the intersection of technology and national security, and I’m open to moving between the public and private sectors to get there."
+  },
+  {
+    "objectID": "about.html#get-in-touch",
+    "href": "about.html#get-in-touch",
+    "title": "About",
+    "section": "Get in touch",
+    "text": "Get in touch\nThe best way to reach me is email: tworth77@cmc.edu. I’m also on LinkedIn.\n\nMy project · What I’m doing now · Back home"
   },
   {
     "objectID": "pages/project/index.html#data-and-approach",
@@ -77,11 +140,74 @@
     "text": "Data and Approach"
   },
   {
+    "objectID": "pages/project/index.html#spending-grew-fivefold-and-the-gap-between-teams-grew-with-it",
+    "href": "pages/project/index.html#spending-grew-fivefold-and-the-gap-between-teams-grew-with-it",
+    "title": "Does Money Buy Championships?",
+    "section": "Spending Grew Fivefold, and the Gap Between Teams Grew With It",
+    "text": "Spending Grew Fivefold, and the Gap Between Teams Grew With It\n\n\n\n\n\n\nThis graph shows every MLB team’s payroll from 1985 to 2016, adjusted for inflation, to see how much spending changed and whether every team kept pace.\n\n\n\n\n\n\nFigure 1. Team payrolls in 2016 dollars, 1985–2016. Gray lines are individual franchises; the black line is the league median.\n\n\nWhat it shows. In 1985, the typical MLB team spent about $22 million on players in today’s dollars. By 2016, that figure was about $122 million, more than five times as much, even after adjusting for inflation. Most of that growth came in two bursts: a steady climb through the 1990s and early 2000s, and a sharp jump after 2013. In between, from 2004 to 2013, the median grew only about 16%.\nThe bigger story is the spread. In 1985, team payrolls ranged from about $10 million to $33 million. By 2005, they ranged from about $37 million to $256 million. The Yankees broke away first, peaking at $256 million in 2005, roughly three times what the typical team spent. The Rays, who entered the league in 1998, usually spent well below the median and in 7 of their 19 seasons spent less than half of it. The gray line that leaps toward the Yankees in 2013 is the Los Angeles Dodgers, whose payroll jumped to $230 million after a change in ownership.\nHow to read it. Each thin gray line is one franchise’s payroll over time, in 2016 dollars so that seasons can be compared fairly. The thick black line is the league median, the team right in the middle each season. Three franchises are colored and labeled: the two biggest spenders (Yankees and Red Sox) and the smallest (Rays). Lines that start partway through belong to expansion teams that joined the league in 1993 or 1998.\nDesign choices. A line chart fits because the question is about change over time, and lines encourage readers to see a continuous trend (Zacks & Tversky, 1999). Showing all 30 teams as faint gray lines lets readers see the overall spread at a glance without tracking any single team (Szafir et al., 2016), while the thicker median line gives them one clear summary to follow. Only three teams get color, and each is labeled at the end of its line instead of in a legend, so readers don’t have to look back and forth (Huestegge & Philipp, 2011). Without that highlighting, most readers would miss how far the Yankees pulled away (Boger et al., 2021). The y-axis starts at zero, so the height of each line is an honest picture of how much teams spent (Pandey et al., 2015)."
+  },
+  {
+    "objectID": "pages/project/index.html#the-extremes-pulled-apart-mostly-at-the-bottom",
+    "href": "pages/project/index.html#the-extremes-pulled-apart-mostly-at-the-bottom",
+    "title": "Does Money Buy Championships?",
+    "section": "The Extremes Pulled Apart, Mostly at the Bottom",
+    "text": "The Extremes Pulled Apart, Mostly at the Bottom\n\n\n\n\n\n\nThis graph shows how spread out team payrolls were in each season, to see whether the gap between big and small spenders grew over time.\n\n\n\n\n\n\nFigure 2. Team payrolls relative to each season’s league median, 1985–2016, on a log scale. Boxes show the middle half of teams; dots are unusually high or low spenders.\n\n\nWhat it shows. Spending inequality grew, but not evenly. The middle half of teams stayed fairly close together: in a typical season, the team at the top of the box spent about 1.4 times what the team at the bottom spent in 1985–1995, and about 1.6 times by 2006–2016. The real change happened at the edges. The gap between each season’s highest and lowest payroll roughly doubled, from about 3.5 times in 1985–1995 to about 7 times in 2006–2016.\nMost of that stretching came from the bottom. Of the 28 unusual seasons marked as dots, 23 were teams spending far below the median, and only 5 were far above it. The low spenders were mostly the same handful of franchises: the Expos, Marlins, Astros, and Pirates each show up three or four times. At their lowest, the 2006 Marlins and 2013 Astros spent about one-fifth of what the typical team spent. At the top, the story is almost entirely one team. The Yankees account for four of the five high outliers, peaking at 3.15 times the median in 2005, and they spent at least twice the median in 13 different seasons. Only three other franchises ever reached that level, the Red Sox, Dodgers, and Phillies, and none did it more than twice.\nHow to read it. Each box is one season. The middle line of every box sits at 1×, the league median, because each team’s payroll is measured relative to that season’s typical team. That’s why the middle lines never move. Pay attention to the height of the boxes and the length of the whiskers instead: taller boxes mean the middle half of teams spent more differently from each other. Dots are seasons far outside the normal range, colored in each team’s own color, with the three most extreme labeled. The vertical axis uses a log scale, so spending half the median (½×) sits exactly as far below the dashed line as spending double (2×) sits above it.\nDesign choices. A box plot condenses each season’s 26 to 30 teams into one shape, letting readers compare the spread across 32 seasons at a glance instead of reading 900 separate points (Szafir et al., 2016). The log scale matters here. On a regular scale, a team spending three times the median would look far more extreme than one spending a third of it, even though both are equally far from typical. Squeezing one side and stretching the other is the kind of distortion that changes what readers conclude (Pandey et al., 2015). The subtitle and axis labels (½×, 1×, 2×) explain the scale in plain terms so readers don’t need to know what a logarithm is (Nobre et al., 2024). Boxes are a neutral gray so that the only color on the chart belongs to the outliers, which are the part readers would otherwise overlook (Boger et al., 2021). Labeling the three most extreme seasons by name, in addition to coloring them, makes them easier to identify and remember (Borkin et al., 2015)."
+  },
+  {
+    "objectID": "pages/project/index.html#the-yankees-spent-in-a-league-of-their-own",
+    "href": "pages/project/index.html#the-yankees-spent-in-a-league-of-their-own",
+    "title": "Does Money Buy Championships?",
+    "section": "The Yankees Spent in a League of Their Own",
+    "text": "The Yankees Spent in a League of Their Own\n\n\n\n\n\n\nThis graph ranks all 30 franchises by how much they typically spent compared with the rest of the league, to see which teams were consistent big spenders and which were consistent penny-pinchers.\n\n\n\n\n\n\nFigure 3. Each franchise’s average payroll relative to the league median across its seasons, 1985–2016, ranked from highest to lowest.\n\n\nWhat it shows. Over 32 seasons, the Yankees spent an average of 1.89 times what the typical team spent, far ahead of everyone else. The next two, the Red Sox (1.46×) and the Dodgers (1.41×), form a clear second tier. After that, the drop-off is gradual: the 4th-place Mets averaged 1.26×, and the next dozen teams all sit between 1.0× and 1.2×. Sixteen franchises averaged above the median and fourteen below, so the league is split almost evenly, but the gap between the two ends is wide. The Yankees’ average was about three times the Rays’ (0.62×), the lowest in the league.\nThe bottom of the list is mostly teams with long stretches of tight budgets: the Rays, Marlins, Pirates, and Expos. The Expos are a good example of how an average can hide a story. In Montreal, from 1985 to 2004, the franchise averaged just 0.62× the median, as low as the Rays. After moving to Washington and becoming the Nationals, it averaged 0.92×, close to a typical team. Many of the highest spenders play in the country’s biggest cities (New York, Boston, Los Angeles, Chicago), though this data doesn’t measure market size directly.\nHow to read it. Each bar is one franchise’s average payroll across all of its seasons, measured relative to the league median, where 1× means “spent the same as the typical team that year.” A bar reaching 1.5× means the team spent 50% more than the typical team in an average season. The dashed line marks the median. Bars are sorted from highest to lowest. Relocated franchises appear under combined names, such as Montreal Expos / Washington Nationals. The Rays and Diamondbacks (19 seasons, starting in 1998) and the Rockies and Marlins (24 seasons, starting in 1993) have shorter histories than the other teams.\nDesign choices. A ranked bar chart is one of the most accurate ways to compare amounts, because readers judge bar length against a shared baseline very precisely (Heer & Bostock, 2010). The bars start at zero so that length matches value. A bar chart with a cut-off baseline can make small differences look dramatic (Pandey et al., 2015). Sorting the bars from highest to lowest makes the ranking the first thing readers notice (Fygenson et al., 2023). The dashed median line splits the chart into above-average and below-average spenders without readers needing to read the axis. Each bar uses its team’s own color so that baseball fans can find their team quickly. The team names on the axis do the real work of identification, so the chart stays readable for anyone who doesn’t know team colors."
+  },
+  {
+    "objectID": "pages/project/index.html#spending-by-franchise-and-season",
+    "href": "pages/project/index.html#spending-by-franchise-and-season",
+    "title": "Does Money Buy Championships?",
+    "section": "Spending by Franchise and Season",
+    "text": "Spending by Franchise and Season"
+  },
+  {
     "objectID": "pages/project/index.html#relative-payroll-and-winning-percentage",
     "href": "pages/project/index.html#relative-payroll-and-winning-percentage",
     "title": "Does Money Buy Championships?",
     "section": "Relative Payroll and Winning Percentage",
     "text": "Relative Payroll and Winning Percentage"
+  },
+  {
+    "objectID": "pages/project/index.html#win-percentage-highest-vs.-lowest-spenders",
+    "href": "pages/project/index.html#win-percentage-highest-vs.-lowest-spenders",
+    "title": "Does Money Buy Championships?",
+    "section": "Win Percentage: Highest vs. Lowest Spenders",
+    "text": "Win Percentage: Highest vs. Lowest Spenders"
+  },
+  {
+    "objectID": "pages/project/index.html#are-big-spenders-more-likely-to-make-the-playoffs",
+    "href": "pages/project/index.html#are-big-spenders-more-likely-to-make-the-playoffs",
+    "title": "Does Money Buy Championships?",
+    "section": "Are Big Spenders More Likely to Make the Playoffs?",
+    "text": "Are Big Spenders More Likely to Make the Playoffs?"
+  },
+  {
+    "objectID": "pages/project/index.html#beating-or-missing-payroll-expectations",
+    "href": "pages/project/index.html#beating-or-missing-payroll-expectations",
+    "title": "Does Money Buy Championships?",
+    "section": "Beating (or Missing) Payroll Expectations",
+    "text": "Beating (or Missing) Payroll Expectations"
+  },
+  {
+    "objectID": "pages/project/index.html#efficiency-across-spending-levels",
+    "href": "pages/project/index.html#efficiency-across-spending-levels",
+    "title": "Does Money Buy Championships?",
+    "section": "Efficiency Across Spending Levels",
+    "text": "Efficiency Across Spending Levels"
+  },
+  {
+    "objectID": "pages/project/index.html#the-biggest-overachievers-and-underachievers",
+    "href": "pages/project/index.html#the-biggest-overachievers-and-underachievers",
+    "title": "Does Money Buy Championships?",
+    "section": "The Biggest Overachievers and Underachievers",
+    "text": "The Biggest Overachievers and Underachievers"
   },
   {
     "objectID": "pages/project/index.html#summary",
@@ -103,33 +229,5 @@
     "title": "Does Money Buy Championships?",
     "section": "Integrity Disclosure",
     "text": "Integrity Disclosure"
-  },
-  {
-    "objectID": "index.html#leadership",
-    "href": "index.html#leadership",
-    "title": "Thomas Worth",
-    "section": "Leadership",
-    "text": "Leadership\nThe Team | Engaged Athlete Fellow | 2026–2027\nOne of 38 NCAA athletes nationwide selected to promote civic engagement on college campuses\nClaremont McKenna Baseball | Catchers Captain\nCMC Sports Business Club | Member"
-  },
-  {
-    "objectID": "about.html#what-i-care-about",
-    "href": "about.html#what-i-care-about",
-    "title": "About me",
-    "section": "",
-    "text": "I came to Claremont McKenna to study government, and data science became the way I test the questions government raises. Across my schoolwork and experience, I’ve been drawn to the same thing: how information, institutions, and incentives shape public decisions."
-  },
-  {
-    "objectID": "about.html#interests",
-    "href": "about.html#interests",
-    "title": "About me",
-    "section": "Interests",
-    "text": "Interests\n\nTechnology and national security. How private companies and new technology are changing the way states fight, defend, and govern. My senior thesis looked at this through the Russia–Ukraine conflict.\nCivic participation. Voter engagement, primary election reform, and the infrastructure that makes participation possible.\nAthletics and policy. As a college athlete, I follow the debates over NIL policy and the role athletes can play in civic life.\nTelling stories with data. Making evidence readable for a general audience, as in my MLB payroll project."
-  },
-  {
-    "objectID": "about.html#long-term",
-    "href": "about.html#long-term",
-    "title": "About me",
-    "section": "Long term",
-    "text": "Long term\nI want to work at the intersection of technology and national security, moving between the public and private sectors along the way."
   }
 ]

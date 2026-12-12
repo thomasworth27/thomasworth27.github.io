@@ -1,20 +1,27 @@
 ---
 title: "Now"
-subtitle: "What I'm focused on right now"
-date: 2026-12-09
 ---
 
-*Updated December 2026. A [now page](https://nownownow.com/about) is a snapshot of what I'm focused on at this point in my life.*
+*What I'm focused on right now. Last updated December 2026. A [now page](https://nownownow.com/about) is a snapshot of what someone is focused on at this point in their life.*
 
-- **Finishing my senior year at Claremont McKenna** and wrapping up my Government thesis on private technology firms in the Russia–Ukraine conflict.
-- **Building a data visualization project** on whether money buys success in Major League Baseball. [See the project](pages/project/index.qmd).
-- **Getting ready for the spring season** as catchers captain for Claremont McKenna baseball.
-- **Running civic engagement events on campus** as an Engaged Athlete Fellow with The Team.
+## Building
+
+- **This website.** I'm finishing [Does Money Buy Championships?](pages/project/index.qmd), a data visualization project on whether payroll turns into wins, playoff spots, and titles in Major League Baseball.
+
+## Studying
+
+- **Wrapping up my Government senior thesis** on private tech companies in the Russia–Ukraine war. More on that on my [About](about.qmd) page.
+- **Finishing my senior year** at Claremont McKenna.
+
+## On the field
+
+- **Getting ready for spring** as a catcher for [CMS baseball](https://cmsathletics.org/sports/baseball/roster/thomas-worth/22542).
+
+## Off the field
+
+- **Running civic engagement events on campus** as a fellow with [The Team]([THE-TEAM-URL]).
 - **Keeping up my Spanish** (CEFR B2).
 
+---
 
-[My Now page](now.qmd)
-
-[My Project page](pages/project/index.qmd)
-
-[Go back home](index.qmd)
+[My project](pages/project/index.qmd) · [About me](about.qmd) · [Back home](index.qmd)
