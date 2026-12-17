@@ -19,13 +19,30 @@ team_seasons <- readRDS(here("pages", "project", "data", "cleaned", "team_season
 
 ## Introduction
 
-<!-- YOUR WRITING: the question, why it matters, what the page will show -->
+Every off-season, baseball fans hear some version of the same complaint: the richest teams buy the best players, so the same few teams win every year. This season, Major League Baseball has undergone several conflicts related to their lack of a salary cap. As it stands now, one team can spend three times as much on players compared to their competition. However, teams like the 2002 Oakland Athletics won 103 games on about two-thirds of the league's median payroll, and the film *Moneyball* turned that season into the standard argument that smart management can beat money.
+
+This project uses 32 seasons of payroll and team data (1985–2016) to test both stories. It is organized around three questions:
+
+1. **How has spending changed?** How much did payrolls grow, and did the gap between the highest and lowest spenders change?
+2. **Does spending more lead to winning more?** Do higher-spending teams post better records and reach the playoffs more often?
+3. **What does payroll leave unexplained?** How far do teams finish above or below what their payroll predicts, and which teams beat or missed that forecast by the most?
+
+Each section's heading states its main finding, and the Summary at the end brings the findings together to answer the title question.
 
 ## Data and Approach
 
-<!-- YOUR WRITING: Lahman data; why 1985–2016 (salaries end in 2016);
-     relative payroll = team payroll / league median payroll that season;
-     real payroll in 2016 dollars (CPI-U); win % instead of wins -->
+**Sources.** Team payrolls come from the `Salaries` table and team records from the `Teams` table of the Lahman Baseball Database (Lahman R package, v14.0-0). Lahman's most complete salary data covers 1985–2016, which sets the span of this project. To compare dollar amounts across years in Figure 1, payrolls are adjusted for inflation into 2016 dollars using the annual average of the Consumer Price Index (CPI-U, series CPIAUCNS, from the Federal Reserve Bank of St. Louis).
+
+**Cleaning.** A team's payroll is the sum of the salaries listed for its players that season. Three 1987 team records (Rangers, Mariners, and Twins) list only 4–9 players each, far too few to be a complete roster, so they were not considered. Some team payrolls may include players who were traded during the season. The final dataset has 915 team-seasons.
+
+**Key measures.**
+
+- **Relative payroll.** Each team's payroll divided by that season's league median. A value of 2× means the team spent twice as much as the typical team that year. This measure compares teams within each season, so inflation and league-wide salary growth don't affect the comparison. Ratios are shown on a log scale where possible, so that 2× and ½× are the same distance from 1×.
+- **Payroll groups.** Within each season, teams are split into five equal-sized groups, from the lowest 20% of payrolls to the highest 20%.
+- **Playoffs.** A team made the playoffs if it won its division or a wild card spot. The playoff field grew from 4 teams (through 1993) to 8 (1995–2011) to 10 (2012 on). 1994 had no postseason and is left out of the playoff analysis.
+- **Payroll expectation.** A simple linear model predicts each team's winning percentage from the log of its relative payroll. The difference between a team's actual and predicted record, scaled to a 162-game season, measures how many games it won above or below what its payroll predicted.
+
+The 1994 and 1995 seasons were shortened by a players' strike, so all comparisons use winning percentage, not raw win totals. Team colors come from the mlbplotR package.
 
 # Part 1: How Has Spending Changed?
 
@@ -127,7 +144,7 @@ p <-
 save_plot_as_png(plot = p, file_name = "real-payroll-over-time.png")
 ```
 
-## Spending Grew Fivefold, and the Gap Between Teams Grew With It
+## MLB Spending Grew Five-fold, Widening the Gap Between Teams
 
 ::: {.callout-note appearance="simple" icon=false}
 This graph shows every MLB team's payroll from 1985 to 2016, adjusted for inflation, to see how much spending changed and whether every team kept pace.
@@ -137,11 +154,11 @@ This graph shows every MLB team's payroll from 1985 to 2016, adjusted for inflat
 
 **What it shows.** In 1985, the typical MLB team spent about $22 million on players in today's dollars. By 2016, that figure was about $122 million, more than five times as much, even after adjusting for inflation. Most of that growth came in two bursts: a steady climb through the 1990s and early 2000s, and a sharp jump after 2013. In between, from 2004 to 2013, the median grew only about 16%.
 
-The bigger story is the spread. In 1985, team payrolls ranged from about $10 million to $33 million. By 2005, they ranged from about $37 million to $256 million. The Yankees broke away first, peaking at $256 million in 2005, roughly three times what the typical team spent. The Rays, who entered the league in 1998, usually spent well below the median and in 7 of their 19 seasons spent less than half of it. The gray line that leaps toward the Yankees in 2013 is the Los Angeles Dodgers, whose payroll jumped to $230 million after a change in ownership.
+In 1985, team payrolls ranged from about $10 million to $33 million. By 2005, they ranged from about $37 million to $256 million. The Yankees peaked at $256 million in 2005, roughly three times what the typical team spent. The Rays, who entered the league in 1998, usually spent well below the median and in 7 of their 19 seasons spent less than half of it. The gray line that moves toward the Yankees in 2013 is the Los Angeles Dodgers, whose payroll jumped to $230 million after a change in ownership.
 
 **How to read it.** Each thin gray line is one franchise's payroll over time, in 2016 dollars so that seasons can be compared fairly. The thick black line is the league median, the team right in the middle each season. Three franchises are colored and labeled: the two biggest spenders (Yankees and Red Sox) and the smallest (Rays). Lines that start partway through belong to expansion teams that joined the league in 1993 or 1998.
 
-**Design choices.** A line chart fits because the question is about change over time, and lines encourage readers to see a continuous trend (Zacks & Tversky, 1999). Showing all 30 teams as faint gray lines lets readers see the overall spread at a glance without tracking any single team (Szafir et al., 2016), while the thicker median line gives them one clear summary to follow. Only three teams get color, and each is labeled at the end of its line instead of in a legend, so readers don't have to look back and forth (Huestegge & Philipp, 2011). Without that highlighting, most readers would miss how far the Yankees pulled away (Boger et al., 2021). The y-axis starts at zero, so the height of each line is an honest picture of how much teams spent (Pandey et al., 2015).
+**Design choices.** A line chart was chosen to effectively desplay continuous trends in the year by year data. Showing all 30 teams as faint gray lines lets readers see the overall spread at a glance without needing to track any single team, while the thicker median line provides a clear summary. Only three teams get color, and each is labeled at the end of its line instead of in a legend, so readers don't have to look back and forth. 
 
 ```{r, plot-payroll-spread-by-season}
 #| include: false
@@ -234,7 +251,7 @@ p <-
     expand = expansion(mult = c(0.01, 0.2))   # more room on the right for labels
   ) +
   labs(
-    title    = "How Unequal Was MLB Spending Each Season?",   # PLACEHOLDER: rewrite as your takeaway
+    title    = "Payroll Spread By Season",
     subtitle = "Each box shows the middle half of teams that season. Dots are unusually high or low spenders.\nLog scale: equal distances show equal ratios (½× and 2× are equally far from the median).",
     x        = "Season",
     y        = "Payroll relative to league median",
@@ -252,7 +269,7 @@ save_plot_as_png(plot = p, file_name = "payroll-spread-by-season.png")
 ```
 
 
-## The Extremes Pulled Apart, Mostly at the Bottom
+## How Unequal Was MLB Spending Each Season?
 
 ::: {.callout-note appearance="simple" icon=false}
 This graph shows how spread out team payrolls were in each season, to see whether the gap between big and small spenders grew over time.
@@ -262,11 +279,11 @@ This graph shows how spread out team payrolls were in each season, to see whethe
 
 **What it shows.** Spending inequality grew, but not evenly. The middle half of teams stayed fairly close together: in a typical season, the team at the top of the box spent about 1.4 times what the team at the bottom spent in 1985–1995, and about 1.6 times by 2006–2016. The real change happened at the edges. The gap between each season's highest and lowest payroll roughly doubled, from about 3.5 times in 1985–1995 to about 7 times in 2006–2016.
 
-Most of that stretching came from the bottom. Of the 28 unusual seasons marked as dots, 23 were teams spending far below the median, and only 5 were far above it. The low spenders were mostly the same handful of franchises: the Expos, Marlins, Astros, and Pirates each show up three or four times. At their lowest, the 2006 Marlins and 2013 Astros spent about one-fifth of what the typical team spent. At the top, the story is almost entirely one team. The Yankees account for four of the five high outliers, peaking at 3.15 times the median in 2005, and they spent at least twice the median in 13 different seasons. Only three other franchises ever reached that level, the Red Sox, Dodgers, and Phillies, and none did it more than twice.
+Most of that spread came from bottom spending teams. Of the 28 unusual seasons marked as dots, 23 were teams spending far below the median, and only 5 were far above it. The low spenders were mostly the same handful of franchises: the Montreal Expos, who later became the Washington Nationals, the Marlins, Astros, and Pirates each show up three or four times. At their lowest, the 2006 Marlins and 2013 Astros spent about one-fifth of what the typical team spent. At the top, the story is almost entirely one team. The Yankees account for four of the five high outliers, peaking at 3.15 times the median in 2005, and they spent at least twice the median in 13 different seasons. Only three other franchises ever reached that level, the Red Sox, Dodgers, and Phillies.
 
-**How to read it.** Each box is one season. The middle line of every box sits at 1×, the league median, because each team's payroll is measured relative to that season's typical team. That's why the middle lines never move. Pay attention to the height of the boxes and the length of the whiskers instead: taller boxes mean the middle half of teams spent more differently from each other. Dots are seasons far outside the normal range, colored in each team's own color, with the three most extreme labeled. The vertical axis uses a log scale, so spending half the median (½×) sits exactly as far below the dashed line as spending double (2×) sits above it.
+**How to read it.** Each box refers to one season. The middle line of every box sits at 1×, the league median, because each team's payroll is measured relative to that season's typical team. Taller boxes mean the middle half of teams varied more in their spending. Dots are seasons far outside the normal range, colored in each team's own color, with the three most extreme labeled. The vertical axis uses a log scale, so spending half the median (½×) sits exactly as far below the dashed line as spending double (2×) sits above it.
 
-**Design choices.** A box plot condenses each season's 26 to 30 teams into one shape, letting readers compare the spread across 32 seasons at a glance instead of reading 900 separate points (Szafir et al., 2016). The log scale matters here. On a regular scale, a team spending three times the median would look far more extreme than one spending a third of it, even though both are equally far from typical. Squeezing one side and stretching the other is the kind of distortion that changes what readers conclude (Pandey et al., 2015). The subtitle and axis labels (½×, 1×, 2×) explain the scale in plain terms so readers don't need to know what a logarithm is (Nobre et al., 2024). Boxes are a neutral gray so that the only color on the chart belongs to the outliers, which are the part readers would otherwise overlook (Boger et al., 2021). Labeling the three most extreme seasons by name, in addition to coloring them, makes them easier to identify and remember (Borkin et al., 2015).
+**Design choices.** A box plot condenses each season's 30 teams into one shape, letting readers compare the spread across 32 seasons at a glance instead of reading 900 separate points. The log scale ensures that data points are not displayed deceptively. Boxes are a neutral gray so that the only color on the chart belongs to the outliers, which may otherwise be overlooked. Labeling the three most extreme seasons by name, in addition to coloring them, makes them easier to identify and remember.
 
 ```{r, plot-franchise-avg-payroll}
 #| include: false
@@ -350,7 +367,7 @@ The bottom of the list is mostly teams with long stretches of tight budgets: the
 
 **How to read it.** Each bar is one franchise's average payroll across all of its seasons, measured relative to the league median, where 1× means "spent the same as the typical team that year." A bar reaching 1.5× means the team spent 50% more than the typical team in an average season. The dashed line marks the median. Bars are sorted from highest to lowest. Relocated franchises appear under combined names, such as Montreal Expos / Washington Nationals. The Rays and Diamondbacks (19 seasons, starting in 1998) and the Rockies and Marlins (24 seasons, starting in 1993) have shorter histories than the other teams.
 
-**Design choices.** A ranked bar chart is one of the most accurate ways to compare amounts, because readers judge bar length against a shared baseline very precisely (Heer & Bostock, 2010). The bars start at zero so that length matches value. A bar chart with a cut-off baseline can make small differences look dramatic (Pandey et al., 2015). Sorting the bars from highest to lowest makes the ranking the first thing readers notice (Fygenson et al., 2023). The dashed median line splits the chart into above-average and below-average spenders without readers needing to read the axis. Each bar uses its team's own color so that baseball fans can find their team quickly. The team names on the axis do the real work of identification, so the chart stays readable for anyone who doesn't know team colors.
+**Design choices.** A ranked bar chart is one of the most accurate ways to compare amounts, as judging bar length against a shared baseline is an easier visual encoding task. The bars start at zero so that length matches value. Sorting the bars from highest to lowest makes the ranking the first thing readers notice. The dashed median line splits the chart into above-average and below-average spenders without readers needing to read the axis. Each bar uses its team's own color so that baseball fans like myself can find their team quickly.
 
 ```{r, plot-payroll-heatmap}
 #| include: false
@@ -391,7 +408,6 @@ p <-
     expand = c(0, 0)
   ) +
   scale_y_discrete(expand = c(0, 0)) +   # no padding above/below the rows
-  coord_fixed(ratio = 1) +               # 1 season wide = 1 row tall, so cells are square
   guides(fill = guide_colorbar(barheight = 12)) +
   labs(
     title    = "Spending by Franchise and Season",   # PLACEHOLDER: rewrite as your takeaway
@@ -409,20 +425,28 @@ p <-
     plot.title.position = "plot"
   )
 
-save_plot_as_png(plot = p, file_name = "payroll-heatmap.png", height = 8, width = 9)
+save_plot_as_png(plot = p, file_name = "payroll-heatmap.png", height = 6.5, width = 9)
 ```
 
-## Spending by Franchise and Season
+## Spending Ran in Long Streaks
 
-![](/pages/project/figs/payroll-heatmap.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+::: {.callout-note appearance="simple" icon=false}
+This graph shows every franchise's spending in every season, to see whether teams stayed big spenders or tight spenders over time, or switched between the two.
+:::
 
-<!-- WHAT IT SHOWS: one tile per franchise-season, colored by relative
-     payroll. Look for franchises that stay high or low, and ones that
-     change spending eras. -->
+![Figure 4. Payroll relative to the league median for every franchise and season, 1985–2016. Red means the team spent more than the typical team, blue means it spent less, and gray means the team did not exist yet or its payroll record was incomplete.](/pages/project/figs/payroll-heatmap.png){width=100% fig-alt="Heatmap with 30 MLB franchises as rows, sorted from highest to lowest average spending, and seasons from 1985 to 2016 as columns. Each tile is colored on a blue-white-red scale by payroll relative to that season's league median, with white at 1x, red above, and blue below. The top rows, led by the New York Yankees and Boston Red Sox, become steadily redder after 2000, with the Yankees darkest in the mid-2000s. The bottom rows, including the Pittsburgh Pirates, Florida and Miami Marlins, and Tampa Bay Rays, are mostly blue, with the darkest blue tiles for the 2006 Marlins and the 2013 Houston Astros. Several teams change color over time, including the Atlanta Braves, Detroit Tigers, Philadelphia Phillies, and the Montreal Expos who became the Washington Nationals. Gray tiles mark seasons before the expansion teams existed."}
 
-<!-- YOUR WRITING: 3–5 sentences -->
+**What it shows.** Spending status tended to last for years, not single seasons. The Yankees row is red in every season and grows darker after 2000, reaching its peak in 2005, when they spent 3.15 times the median. The Red Sox follow a similar path. At the bottom, the Rays, Marlins, and Pirates are blue in most seasons. So the averages in Figure 3 aren't driven by a few unusual years. They reflect long, steady patterns.
 
-# Part 2: Does Spending Buy Wins?
+The more interesting rows are the ones that change color. The Braves spent heavily through the 1990s and early 2000s, then faded to below the median by the end of the period. The Tigers went the other way, turning red in the late 2000s. The Phillies had a red stretch around 2009–2014 before dropping sharply in 2016. The Expos / Nationals row may show the clearest shift of all: mostly blue in Montreal, and red only after the move to Washington. A few single tiles also stand out. The 2006 Marlins and 2013 Astros are the darkest blue on the chart, both spending about one-fifth of the median, matching the low outliers in Figure 2.
+
+The chart also echoes Figure 2's main finding at the franchise level. Before about 2000, tiles are generally more pale, meaning payrolls clustered near the median. After 2000, the colors get stronger at both ends, as the top spenders pulled further ahead and the lowest spenders fell further behind.
+
+**How to read it.** Each row is a franchise, in the same order as Figure 3 (highest average spender at the top). Each column is a season. A tile's color shows how that team's payroll compared with the median team that year. White is exactly the median. Darker red means further above it, and darker blue means further below. The scale is logarithmic, so a team spending twice the median and a team spending half of it are equally dark, just in opposite colors. Gray tiles are seasons with no data: before the Rockies and Marlins (1993) and the Diamondbacks and Rays (1998) joined the league, plus three 1987 records (Rangers, Mariners, and Twins) that were removed as incomplete.
+
+**Design choices.** A heatmap fits 950+ team-seasons into one view, but color is harder to judge precisely than position or length. Therefore, this chart is meant to show overall patterns, and Figure 3 handles the exact ranking. Color works well for this kind of overview: readers can quickly judge the average color across a whole row or region, and color-based displays are useful in spotting averages and trends across a time series. The diverging blue-to-red palette has a white middle at 1×, so "above the median" and "below the median" read as two directions instead of one continuous range. Rows follow the same order as Figure 3, so readers can move between the two figures without searching for a team again.
+
+# Part 2: Does Spending More Result In More Wins?
 
 ```{r, plot-payroll-vs-winpct}
 #| include: false
@@ -521,14 +545,22 @@ p <-
 save_plot_as_png(plot = p, file_name = "payroll-vs-winpct.png")
 ```
 
-## Relative Payroll and Winning Percentage
 
-![](/pages/project/figs/payroll-vs-winpct.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+## Money Helped, but It Was Far From the Whole Story
 
-<!-- WHAT IT SHOWS: each point is one team-season; x = relative payroll,
-     y = win %. Look at the slope and how scattered the points are around it. -->
+::: {.callout-note appearance="simple" icon=false}
+This graph shows every team-season's payroll against its winning percentage, to test the central question directly: did teams that spent more actually win more?
+:::
 
-<!-- YOUR WRITING: 3–5 sentences -->
+![Figure 5. Payroll relative to the league median versus winning percentage for all 915 team-seasons, 1985–2016, with four notable seasons labeled.](/pages/project/figs/payroll-vs-winpct.png){width=90% fig-alt="Scatterplot of 915 MLB team-seasons from 1985 to 2016, with payroll relative to the league median on the x-axis and winning percentage on the y-axis. Most gray points cluster between half and twice the median payroll, forming a wide cloud that tilts slightly upward to the right. Dashed lines mark the league median payroll at 1x and a .500 record. Four seasons are highlighted: the 2001 Seattle Mariners with a .716 record at 1.17 times the median, the 1994 Montreal Expos with .649 at 0.58 times, the 2003 Detroit Tigers with .265 at 0.71 times, and the 2005 New York Yankees with .586 at 3.15 times the median."}
+
+**What it shows.** Overall, spending more did help. Teams that spent above the median finished with a winning record 64% of the time, compared with 34% for teams below it. The highest spenders almost always won: of the 18 team-seasons at twice the median or more, only one finished below .500.
+
+The cloud of points, though, is wide. The correlation between payroll and winning percentage is 0.37, and payroll explains only about 14% of the differences in teams' records. The other 86% comes from everything else: talent evaluation, player development, injuries, and chance. The labeled seasons show how much room that leaves. The best record in the data belongs to the 2001 Mariners, who won 116 games while spending just 1.17 times the median. The 1994 Expos had the best record in baseball when the strike ended the season, on barely half the median payroll. Meanwhile, the 2005 Yankees spent more relative to the league than any team in the data (3.15×) and won 95 games: a very good season, but not a historic one. At the bottom, the 2003 Tigers lost 119 games while spending 0.71 times the median, a low payroll but not an unusual one, as several teams that spent less had far better records.
+
+**How to read it.** Each point is one team-season. Moving right means a bigger payroll compared with the typical team that year, where 1× is the median. Moving up means a better winning percentage. The two dashed lines split the chart into four areas: the upper right holds teams that spent more and won more, the lower left teams that spent less and won less, and the other two corners hold the exceptions, where teams won on a budget or lost despite spending. Most teams fall between about half and twice the median, so the points are densest on the left side of the chart. The 1994 Expos' record covers only 114 games, because a players' strike ended that season early.
+
+**Design choices.** A scatter plot maps both variables to a position, for direct relationship perceptions. It is possible to gauge overall trends in a cloud of points without examining each one so the background points are a light, semi-transparent gray. Overlapping points show up as darker areas instead of hiding each other. The labeled points were chosen to include cases that cut against the trend, not just ones that support it, so the highlights don't make the relationship look stronger than it is. The dashed reference lines give every point a clear frame: above or below .500, and above or below the median payroll.
 
 ```{r, plot-winpct-high-vs-low}
 #| include: false
@@ -623,15 +655,22 @@ p <-
 save_plot_as_png(plot = p, file_name = "winpct-high-vs-low.png")
 ```
 
-## Win Percentage: Highest vs. Lowest Spenders
 
-![](/pages/project/figs/winpct-high-vs-low.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+## Top Spenders Won More Often, but the Two Groups Overlapped
 
-<!-- WHAT IT SHOWS: distribution of win % for the top 20% and bottom 20%
-     of payrolls each season. Look at how far apart the peaks are and how
-     much the curves overlap. -->
+::: {.callout-note appearance="simple" icon=false}
+This graph compares the full range of records for each season's highest- and lowest-spending teams, to show not just whether big spenders won more on average, but how often a low-budget team could match them.
+:::
 
-<!-- YOUR WRITING: 3–5 sentences -->
+![Figure 6. Distribution of winning percentage for teams in each season's top 20% of payrolls (red) and bottom 20% of payrolls (blue), 1985–2016. Dashed lines mark each group's median.](/pages/project/figs/winpct-high-vs-low.png){width=90% fig-alt="Two overlapping density curves of winning percentage, 1985 to 2016. The blue curve, for teams in the bottom 20 percent of payrolls each season, peaks around .460 with a median of .469. The red curve, for teams in the top 20 percent, peaks around .560 with a median of .543. A dotted line marks a .500 record. The curves overlap heavily between about .420 and .600, shown as a purple shaded region, with the blue curve extending further into losing records and the red curve further into winning records."}
+
+**What it shows.** The difference between the two groups is noticeable The median top-20% team won .543 of its games, compared with .469 for the median bottom-20% team, a gap of about 12 wins over a full season. Top spenders finished with a winning record 71% of the time, compared with 28% for the lowest spenders, and they were about three times as likely to reach a 90-win pace (42% vs. 13%), roughly the level it takes to contend for the playoffs.
+
+But the large purple area where the curves overlap matters just as much. About 15% of4 the lowest-spending teams finished with a better record than the median top spender. The 2002 Oakland Athletics won 103 games while spending about two-thirds of the median payroll. Going the other way, being a top spender didn't protect a team from a bad season: the 1992 Dodgers lost 99 games, and the 1995 Blue Jays finished 56–88, both while spending nearly 1.5 times the median. The top of each group shows how far apart the ceilings were, though. The best top-20% season, the 1998 Yankees, won 114 games. Among the lowest spenders, nobody won more than 103.
+
+**How to read it.** Each curve shows how common each winning percentage was within its group. Where a curve is taller, more teams finished with that record. The groups are defined within each season, so "top 20%" always means the six or so biggest payrolls *that year* (about 180 team-seasons per group in total). The purple area is where the two groups overlap: records that both high- and low-spending teams reached. The dashed lines mark each group's median, and the dotted line marks .500, an even record. The 1994 and 1995 seasons were shortened by a strike, so records from those years are based on fewer games.
+
+**Design choices.** This chart shows the full spread of outcomes instead of just two averages. Showing only means or bars can hide how much the groups overlap and make a difference look more certain than it is. The two curves share one axis and sit on top of each other, making comparison easier than switching between two visualizations. The groups are labeled directly on the chart instead of in a legend, so readers don't have to look back and forth to match colors to groups. The subtitle explains in plain words how to scan the graph making it more readable. The blue and red match the color scheme from Figure 4, where blue means below-median spending and red means above, so the colors mean the same thing across the page.
 
 ```{r, plot-playoff-rate-by-quintile}
 #| include: false
@@ -713,16 +752,23 @@ p <-
 save_plot_as_png(plot = p, file_name = "playoff-rate-by-quintile.png")
 ```
 
-## Are Big Spenders More Likely to Make the Playoffs?
+## Top Spenders Made the Playoffs Four Times as Often
 
-![](/pages/project/figs/playoff-rate-by-quintile.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+::: {.callout-note appearance="simple" icon=false}
+This graph shows how often teams in each payroll group reached the postseason, the outcome that actually puts a championship within reach.
+:::
 
-<!-- WHAT IT SHOWS: share of teams in each spending quintile (1 = lowest,
-     5 = highest) that made the playoffs, with 95% confidence intervals.
-     1994 excluded. Playoff field grew from 4 to 8 to 10 teams over the
-     period. -->
+![Figure 7. Share of team-seasons in each payroll group that made the playoffs, 1985–2016 (1994 excluded, as there was no postseason). Points show the playoff rate and vertical lines show 95% confidence intervals.](/pages/project/figs/playoff-rate-by-quintile.png){width=90% fig-alt="Dot plot with confidence intervals showing playoff rates for five payroll groups, from lowest to highest 20 percent of payrolls within each season. The rates rise steadily: 11 percent for the lowest group, 16 percent, 21 percent, 33 percent, and 45 percent for the highest group. Each point has a vertical 95 percent confidence interval, and the intervals for the lowest and highest groups do not overlap. A dashed horizontal line marks the overall rate of 25 percent. Colors run from dark blue for the lowest group through gray to dark red for the highest."}
 
-<!-- YOUR WRITING: 3–5 sentences -->
+**What it shows.** Playoff chances rose at every step up the payroll ladder. Only 11% of the lowest-spending teams made the postseason (21 of 185 team-seasons), compared with 45% of the highest spenders (77 of 173), about four times as often. The two highest-spending groups both beat the league-wide rate of 25%, and the three lowest groups all fell below it.
+
+The advantage held across all three playoff formats in this period, but it was not always the same size. When only four teams made the playoffs (1985–1993), the highest spenders reached them 20% of the time, compared with 6% for the lowest. In the eight-team era (1995–2011), the gap was widest: 54% vs. 11%. In the first years of the ten-team format (2012–2016), it narrowed to 50% vs. 23%.
+
+Championships followed the same pattern, even more strongly. Of the 30 World Series winners in the data, 14 came from the highest-spending group and 23 from the top two groups. Only three came from the bottom two: the 1985 Royals, the 1990 Reds, and the 2003 Marlins. The 1987 champion Minnesota Twins are not included, because their payroll record for that season is incomplete. 
+
+**How to read it.** Teams are split into five equal-sized payroll groups *within each season*, so "highest 20%" always means that year's biggest spenders, whatever the dollar amounts. Each point is the share of a group's team-seasons that reached the playoffs. The vertical line through each point is a 95% confidence interval: given how many seasons are in each group, it shows the range where the true rate plausibly falls. Where two groups' intervals don't overlap, such as the lowest and highest groups, the difference is very unlikely to be due to chance. The dashed line is the overall playoff rate. Because the number of playoff spots grew over time, that rate was lower in the early years and higher in the later ones. The same franchises appear many times within each group, so the intervals may be somewhat narrower than they should be.
+
+**Design choices.** The rates are shown as points instead of bars, this is done to avoid a within-the-bar bias and limit the distortion of perception in the visualization. Points with intervals show both the estimate and how uncertain it is. The y-axis starts at zero, so the distance between points reflects the real difference in rates, and the scale doesn't make a small gap look dramatic. Each rate is labeled directly next to its point. The colors run from blue to gray to red, matching Figures 4 and 6, so "low spending" and "high spending" look the same across the page.
 
 # Part 3: Who Gets the Most for Their Money?
 
@@ -818,15 +864,22 @@ p <-
 save_plot_as_png(plot = p, file_name = "residual-histogram.png")
 ```
 
-## Beating (or Missing) Payroll Expectations
 
-![](/pages/project/figs/residual-histogram.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+## A Third of Teams Missed Their Payroll Forecast by More Than 10 Wins
 
-<!-- WHAT IT SHOWS: residual = actual win % minus the win % expected from
-     relative payroll. Above 0 = won more than payroll predicted. Look at
-     the spread: how far teams typically land from expectations. -->
+::: {.callout-note appearance="simple" icon=false}
+This graph shows how far each team finished above or below the record its payroll predicted, to measure how much of winning payroll leaves unexplained.
+:::
 
-<!-- YOUR WRITING: 3–5 sentences -->
+![Figure 8. Distribution of wins above or below payroll expectation for all 915 team-seasons, 1985–2016, scaled to a 162-game season. The shaded band marks the middle half of teams.](/pages/project/figs/residual-histogram.png){width=90% fig-alt="Histogram of 915 MLB team-seasons showing wins above or below what each team's relative payroll predicted, from about minus 35 to plus 33 wins. Bars to the right of a dashed line at zero are teal and labeled 'Won more than payroll predicted'; bars to the left are orange and labeled 'Won fewer than payroll predicted.' The distribution is roughly bell-shaped and centered near zero. A gray band marks the middle half of teams, from about 7 wins below to 7 wins above expectation."}
+
+**What it shows.** Payroll set an expectation, but teams regularly missed it by a lot. The middle half of teams finished within about 7 wins of what their payroll predicted, but only 36% landed within 5 wins, and about a third (34%) missed by more than 10 in one direction or the other. One in ten teams missed by more than 16 wins: the difference between a playoff team and a .500 team.
+
+Some of this is luck. Even if every game were a coin flip, a team's win total would vary by about 6 wins from season to season through chance alone. The actual spread here is larger, with a standard deviation of about 10 wins. By that measure, chance accounts for roughly a third to two-fifths of the variation, and the rest comes from things payroll doesn't capture. Teams that beat their forecast one season were more likely to beat it the next (a year-to-year correlation of 0.34). That points to lasting advantages, such as young stars who are still cheap, strong player development, or smart roster decisions, though this data can't say which one.
+
+**How to read it.** Each team's *expected* record comes from the trend in Figure 5: the typical winning percentage for a team spending that much relative to the league. The x-axis shows how many games the team won above (+) or below (−) that expectation, scaled to a full 162-game season. Each bar counts the team-seasons that fell in a 2-win range. Teal bars beat expectations and orange bars fell short. The gray band marks the middle half of teams. The chart is centered at zero *by design*: the expectation is built so that over- and underperformance balance out across the league, so the fact that about half the teams beat it is not itself a finding. What matters is how wide the spread is. Records from the strike-shortened 1994 and 1995 seasons were converted to a 162-game pace, which makes them a little noisier.
+
+**Design choices.** A histogram shows the whole shape of the spread, which one average would hide. The bars count team-seasons in fixed ranges, a natural fit for comparing discrete amounts. The colors are deliberately different from the red and blue used for spending in Figures 4, 6, and 7. This chart measures *performance relative to spending*, not spending itself, and reusing red and blue could suggest that teal teams were big spenders. Teal and orange stay distinct for most forms of colorblindness. Words like "residual" and "model expectation" were labeled as "won more than payroll predicted" to explain the graph in plain terms. Annotations like the shaded middle-half band and the labeled zero line point readers to what to compare and shape the main takeaway they remember.
 
 ```{r, plot-residual-by-quintile}
 #| include: false
@@ -914,15 +967,21 @@ p <-
 save_plot_as_png(plot = p, file_name = "residual-by-quintile.png")
 ```
 
-## Efficiency Across Spending Levels
+## No Spending Level Got More Out of Its Money
 
-![](/pages/project/figs/residual-by-quintile.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+::: {.callout-note appearance="simple" icon=false}
+This graph asks whether any group of spenders consistently beat what its payroll predicted: whether some teams got more wins for their money than others.
+:::
 
-<!-- WHAT IT SHOWS: residuals for each spending quintile (1 = lowest,
-     5 = highest). Compare the medians and spreads: are any spending
-     levels consistently more or less efficient? -->
+![Figure 9. Wins above or below payroll expectation by payroll group within each season, 1985–2016, scaled to a 162-game season. Labeled dots mark unusually large over- and underperformances.](/pages/project/figs/residual-by-quintile.png){width=90% fig-alt="Five gray box plots showing wins above or below payroll expectation for each payroll group, from the lowest 20 percent to the highest 20 percent within each season. All five boxes straddle a dashed zero line labeled 'As payroll predicted,' with medians between about 3 wins below and 2 wins above zero and boxes of similar height, roughly 7 wins on either side of zero. Labeled outliers above include the 2001 Seattle Mariners, the 1995 Cleveland Indians, and the 1988 Oakland Athletics. Labeled outliers below include the 1988 Atlanta Braves, 1998 Florida Marlins, 2004 Arizona Diamondbacks, and 2003 Detroit Tigers."}
 
-<!-- YOUR WRITING: 3–5 sentences -->
+**What it shows.** Once payroll is taken into account, no group of spenders stood out. The average team in every group finished within 2 wins of its forecast, from 1.7 wins below (low-middle group) to 0.8 above (highest group). The low-middle group's dip is the largest, but with five groups, one landing that far from zero is about what chance alone would produce, so it shouldn't be read as a pattern. The highest spenders didn't get "bonus" wins beyond what their payroll already bought, and the lowest spenders didn't consistently squeeze out extra wins either.
+
+Spending also didn't make results more predictable. The middle half of teams covers roughly 14–15 wins in every group, so a top-20% spender was just as likely as a bottom-20% team to surprise in either direction. The most extreme surprises came from teams spending near or above the median, not from the very top or bottom. The 2001 Mariners (116–46) and 1995 Indians (100–44) were in the high-middle group. The three biggest collapses outside the lowest group all came from teams spending about the median: the 1988 Braves (54–106), the 1998 Marlins (54–108), and the 2004 Diamondbacks (51–111). The 2003 Tigers had the worst result overall, losing 119 games on a bottom-20% payroll.
+
+**How to read it.** Each box summarizes one payroll group's results relative to its forecast, using the same five groups as Figure 7. The line inside each box is the median. The box covers the middle half of teams, and the whiskers reach to the farthest seasons that aren't unusually far out. Points beyond the whiskers are labeled individually. The dashed line at zero means a team won exactly as many games as its payroll predicted. The 1998 Marlins appear in the middle group even though that team is known for selling off its stars. The salary data likely includes players the team traded away during the season, which raises its recorded payroll. The 1995 Indians' record comes from a strike-shortened, 144-game season and has been scaled to a 162-game pace.
+
+**Design choices.** Box plots put five distributions side by side on a common scale, making comparisons betweeen centers and spreads easier at a glance without reading individual numbers. Showing the full spread, instead of five averages, makes clear that the differences between groups are tiny compared with the variation within each group. The boxes use the same box-plot form as Figure 2 and the same group labels as Figure 7, so readers who learned to read those charts can carry that knowledge over. The boxes are neutral gray because no group stands out. Color is saved for the individually labeled seasons, which use team colors and direct labels so readers can identify them without a legend.
 
 ```{r, plot-over-underperformers}
 #| include: false
@@ -985,25 +1044,91 @@ p <-
 save_plot_as_png(plot = p, file_name = "over-underperformers.png", height = 6)
 ```
 
-## The Biggest Overachievers and Underachievers
 
-![](/pages/project/figs/over-underperformers.png){width=80% fig-alt="ALT TEXT TO WRITE"}
+## The Biggest Surprises Came From Every Budget
 
-<!-- WHAT IT SHOWS: every team-season's relative payroll vs. residual;
-     the 5 best and 5 worst residuals are labeled. Upper left = cheap teams
-     that won big; lower right = expensive teams that disappointed. -->
+::: {.callout-note appearance="simple" icon=false}
+This graph names the eight team-seasons that beat their payroll forecast by the most and the eight that fell furthest short, to put faces on the gap between spending and winning.
+:::
 
-<!-- YOUR WRITING: 3–5 sentences -->
+![Figure 10. The eight team-seasons that most exceeded and the eight that most fell short of their payroll expectation, 1985–2016, in wins per 162 games. Each label shows the team's payroll relative to that season's league median.](/pages/project/figs/over-underperformers.png){width=85% fig-alt="Lollipop chart ranking 16 MLB team-seasons by wins above or below payroll expectation. Eight teal lollipops extend right from zero, led by the 2001 Seattle Mariners at plus 33 wins on 1.2 times the median payroll, the 1995 Cleveland Indians and 1994 Montreal Expos at plus 30, and the 1998 New York Yankees and 2001 Oakland Athletics at plus 28. Oakland appears three times among the overachievers. Eight orange lollipops extend left, ending with the 2003 Detroit Tigers at minus 35 wins and the 2004 Arizona Diamondbacks at minus 32. Detroit appears three times among the underachievers. Payrolls on both lists range from about half to 1.6 times the league median."}
+
+**What it shows.** The overachievers range from the 2001 A's, at half the median payroll, to the 1998 Yankees, at 1.6 times it. The underachievers range from the 1996 Tigers, at 0.7×, to the 2008 Mariners, who lost 101 games while spending 1.5 times the median. A big payroll didn't guarantee a good season, and a small one didn't rule it out.
+
+Two franchises appear again and again, which fits Figure 8's finding that beating or missing a forecast tends to carry over from year to year. Oakland is on the overachiever list three times (1988, 2001, and 2002), and the 2001–02 teams are the ones made famous by *Moneyball*. Detroit is on the underachiever list three times (1996, 2002, and 2003), during the same stretch when the heatmap shows the Tigers spending well below the median. Seattle appears on both lists: as the biggest overachiever in the data in 2001 and as a major underachiever in 2008.
+
+What happened next connects back to the title question. Only two of the eight overachievers won the World Series: the 1986 Mets and the 1998 Yankees, both top-20% spenders that season. The low-budget overachievers had great regular seasons but no titles. The 1988 A's lost the World Series, the 2001 and 2002 A's lost in the first round, and the 1994 Expos never got the chance because the strike canceled the postseason.
+
+**How to read it.** Each row is one team-season. The lollipop's length shows how many more (teal, right) or fewer (orange, left) games the team won than its payroll predicted, scaled to a 162-game season. The number in parentheses is the team's payroll relative to that season's league median: "0.5× payroll" means the team spent half as much as the typical team that year. Rows are sorted from the biggest overachiever at the top to the biggest underachiever at the bottom. The 1994 Expos and 1995 Indians played strike-shortened seasons (114 and 144 games). Records over fewer games are more affected by luck, so their scaled numbers are likely more extreme than a full season would have produced.
+
+**Design choices.** Each value is shown as a position along a shared horizontal scale, which is more likely to be judged accurately than color or area. Every lollipop starts at zero, so its length matches its value. Sorting the rows makes the ranking the first thing readers notice. The teal and orange match Figure 8, so "beat expectations" and "fell short" look the same across both charts. Values are labeled directly at the end of each lollipop, and each team's relative payroll is part of its label, so readers can compare spending and results without a legend or a second chart. Naming specific teams also makes the findings easier to remember than abstract distributions alone.
 
 ## Summary
 
-<!-- YOUR WRITING: answer the question; what held, what didn't -->
+**Money doesn't buy championships, but it buys much better odds of winning one.**
+
+Spending in baseball grew dramatically over these 32 seasons. The median payroll rose about fivefold after adjusting for inflation, and the gap between the highest and lowest spenders roughly doubled (Figures 1–2). The same few franchises stayed at the top for years at a time, led by the Yankees, while teams like the Rays, Marlins, and Pirates stayed near the bottom (Figures 3–4).
+
+That spending paid off on average. A team that spent twice as much as another won about 7.5 more games per season (Figure 5). The highest-spending fifth of teams made the playoffs 45% of the time, compared with 11% for the lowest (Figure 7). The advantage was even larger at the very top: 14 of the 30 World Series champions in the data came from the highest-spending group, and only three came from the bottom two groups.
+
+But payroll explained only about 14% of the differences in teams' records. A third of teams finished more than 10 wins above or below what their payroll predicted (Figure 8). No spending level was better than any other at beating that forecast (Figure 9), and the biggest surprises in both directions came from teams of every budget (Figure 10). Low-budget teams like the *Moneyball* A's could put together great seasons, but none of the low-budget overachievers in Figure 10 won a title.
+
+**Limitations.** These findings show relationships, not causes. Winning teams may raise payroll to keep their players, not just the other way around. The data ends in 2016, payroll is measured from listed salaries, and the payroll expectation is based on one variable. A fuller model would account for player age, contract status, and market size.
 
 ## References
 
-<!-- Lahman R package (version 14.0-0), SABR Lahman Baseball Database,
-     FRED CPIAUCNS (U.S. Bureau of Labor Statistics), design readings -->
+**Readings**
+
+Albers, D., Correll, M., & Gleicher, M. (2014). Task-driven evaluation of aggregation in time series visualization. *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*, 551–560.
+
+Boger, T., Most, S. B., & Franconeri, S. L. (2021). Jurassic Mark: Inattentional blindness for a datasaurus reveals that visualizations are explored, not seen. *IEEE Visualization Conference (VIS)*.
+
+Borkin, M. A., Bylinskii, Z., Kim, N. W., Bainbridge, C. M., Yeh, C. S., Borkin, D., Pfister, H., & Oliva, A. (2015). Beyond memorability: Visualization recognition and recall. *IEEE Transactions on Visualization and Computer Graphics, 22*(1), 519–528.
+
+Correll, M., & Gleicher, M. (2014). Error bars considered harmful: Exploring alternate encodings for mean and error. *IEEE Transactions on Visualization and Computer Graphics, 20*(12), 2142–2151.
+
+Fygenson, R., Franconeri, S., & Bertini, E. (2023). The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts. *IEEE Transactions on Visualization and Computer Graphics*.
+
+Galesic, M., & Garcia-Retamero, R. (2011). Graph literacy: A cross-cultural comparison. *Medical Decision Making, 31*(3), 444–457.
+
+Heer, J., & Bostock, M. (2010). Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design. *Proceedings of the SIGCHI Conference on Human Factors in Computing Systems*, 203–212.
+
+Huestegge, L., & Philipp, A. M. (2011). Effects of spatial compatibility on integration processes in graph comprehension. *Attention, Perception, & Psychophysics, 73*(6), 1903–1915.
+
+Liu, Y., & Heer, J. (2018). Somewhere over the rainbow: An empirical assessment of quantitative colormaps. *Proceedings of the CHI Conference on Human Factors in Computing Systems*, Paper 598.
+
+Matlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. *Journal of Experimental Psychology: Human Perception and Performance, 46*(5), 443–457.
+
+McNutt, A., Kindlmann, G., & Correll, M. (2020). Surfacing visualization mirages. *Proceedings of the CHI Conference on Human Factors in Computing Systems*.
+
+Michal, A. L., & Franconeri, S. L. (2017). Visual routines are associated with specific graph interpretations. *Cognitive Research: Principles and Implications, 2*, 20.
+
+Newman, G. E., & Scholl, B. J. (2012). Bar graphs depicting averages are perceptually misinterpreted: The within-the-bar bias. *Psychonomic Bulletin & Review, 19*(4), 601–607.
+
+Nobre, C., Zhu, K., Mörth, E., Pfister, H., & Beyer, J. (2024). Reading between the pixels: Investigating the barriers to visualization literacy. *Proceedings of the CHI Conference on Human Factors in Computing Systems*.
+
+Pandey, A. V., Rall, K., Satterthwaite, M. L., Nov, O., & Bertini, E. (2015). How deceptive are deceptive visualizations? An empirical analysis of common distortion techniques. *Proceedings of the CHI Conference on Human Factors in Computing Systems*, 1469–1478.
+
+Schloss, K. B., Gramazio, C. C., Silverman, A. T., Parker, M. L., & Wang, A. S. (2018). Mapping color to meaning in colormap data visualizations. *IEEE Transactions on Visualization and Computer Graphics, 25*(1), 810–819.
+
+Szafir, D. A., Haroz, S., Gleicher, M., & Franconeri, S. (2016). Four types of ensemble coding in data visualizations. *Journal of Vision, 16*(5), 11.
+
+Wilke, C. O. (2019). *Fundamentals of data visualization*, Chapter 2: Visualizing data: Mapping data onto aesthetics. O'Reilly Media.
+
+Witt, J. K. (2019). Graph construction: An empirical investigation on setting the range of the y-axis. *Meta-Psychology, 3*.
+
+Xiong, C., van Weelden, L., & Franconeri, S. (2020). The curse of knowledge in visual data communication. *IEEE Transactions on Visualization and Computer Graphics, 26*(10), 3051–3062.
+
+Zacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication. *Memory & Cognition, 27*(6), 1073–1079.
+
+**Data and software**
+
+Lahman Baseball Database, via the Lahman R package (v14.0-0).
+
+U.S. Bureau of Labor Statistics. Consumer Price Index for All Urban Consumers: All Items in U.S. City Average [CPIAUCNS]. Retrieved from FRED, Federal Reserve Bank of St. Louis.
+
+R packages: dplyr, ggplot2, here, mlbplotR.
 
 ## Integrity Disclosure
 
-<!-- YOUR WRITING: required statement, including AI use -->
+I used ChatGPT (OpenAI) an AI assistant, throughout this project. It helped write the data-cleaning and plotting code, as well as implemented my suggested design revisions based on the course readings. All analysis of the data was done independently. Readability, grammar, and flow were checked in one final pass by my assistant. Every statistic in the text was verified by running checks against the data in R, and all final design and editorial decisions were my own.

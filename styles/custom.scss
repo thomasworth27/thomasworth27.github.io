@@ -18,10 +18,16 @@ body, .navbar, h1, h2, h3, h4, h5, h6 {
   padding-bottom: 1rem;
 }
 
+/* Thin accent line under section headings */
+h2 {
+  border-bottom: 2px solid #D6DEE8;
+  padding-bottom: 0.3rem;
+}
+
 /* Light mode colors */
 :root {
-  --nav-bg: #f8f9fa;
-  --nav-text: #333333;
+  --nav-bg: #EEF2F7;      /* subtle light blue-gray (was #f8f9fa) */
+  --nav-text: #2B3A4A;    /* dark slate (was #333333) */
 }
 
 /* Dark mode colors */
@@ -34,5 +40,6 @@ body, .navbar, h1, h2, h3, h4, h5, h6 {
 .navbar {
   background-color: var(--nav-bg) !important;
   color: var(--nav-text);
+  border-bottom: 1px solid #D6DEE8;   /* matches the heading lines */
   /* Height already set above, same for both modes */
 }
