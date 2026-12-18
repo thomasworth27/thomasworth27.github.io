@@ -19,7 +19,7 @@ team_seasons <- readRDS(here("pages", "project", "data", "cleaned", "team_season
 
 ## Introduction
 
-Every off-season, baseball fans hear some version of the same complaint: the richest teams buy the best players, so the same few teams win every year. This season, Major League Baseball has undergone several conflicts related to their lack of a salary cap. As it stands now, one team can spend three times as much on players compared to their competition. However, teams like the 2002 Oakland Athletics won 103 games on about two-thirds of the league's median payroll, and the film *Moneyball* turned that season into the standard argument that smart management can beat money.
+Every off-season, baseball fans hear some version of the same complaint: the largest market teams buy the best players, so the same few teams win every year. This season, Major League Baseball has undergone several conflicts related to their lack of a salary cap. As it stands now, one team can spend three times as much on players compared to their competition. However, teams like the 2002 Oakland Athletics won 103 games on about two-thirds of the league's median payroll, and the film *Moneyball* turned that season into the standard argument that smart management can beat money.
 
 This project uses 32 seasons of payroll and team data (1985–2016) to test both stories. It is organized around three questions:
 

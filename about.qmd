@@ -2,16 +2,16 @@
 title: "About"
 ---
 
-I grew up in Denver, Colorado, where I played baseball at Northfield High School before heading west to Claremont McKenna. I'm now a senior double majoring in Government and Data Science, and a catcher for [Claremont-Mudd-Scripps baseball](https://cmsathletics.org/sports/baseball/roster/thomas-worth/22542). Catching is probably the best training I've had for my other interests: you spend every pitch reading the situation, tracking a lot of moving parts, and making a call.
+I grew up in Denver, Colorado, before heading west to Claremont McKenna College. I'm now a senior majoring in Government with a sequence in Data Science.
 
 ## My Senior Thesis
 
-My senior thesis, Private Digital Infrastructure and State Control of Force in the Russia–Ukraine Conflict, 2014–2026, looks at something that barely existed a decade ago: private tech companies acting as players in a war. In the Russia–Ukraine conflict, firms have provided things like satellite internet, cloud services, and cyber defense that used to be the job of governments. I'm not trying to argue whether that's good or bad. I'm trying to map who these companies are, what they actually did, and what the big debates around them are. It's the question that got me hooked on where technology and national security meet.
+My senior thesis, Private Digital Infrastructure and State Control of Force in the Russia–Ukraine Conflict, 2014–2026, examinses the roles of private tech companies as actors in a state conflicts. In the Russia–Ukraine conflict, firms have provided things like satellite internet, cloud services, and cyber defense that used to be the job of governments. I'm not trying to argue whether that's good or bad. I'm trying to map who these companies are, what they actually did, and what the big debates around them are. It's the question that got me hooked on where technology and national security meet.
 
 ## A few things I've built
 
 - **[Does Money Buy Championships?](pages/project/index.qmd)** My data visualization project on whether spending more on players actually buys wins, playoff spots, and titles in Major League Baseball from 1985 to 2016. Short answer: it helps, but less than you'd think.
-- **Tracking COVID on Twitter.** For a big data course, I used MapReduce to process a year of geotagged 2020 tweets and chart how coronavirus-related hashtags spread across countries and languages. See it here on [GitHub](https://github.com/thomasworth27/twitter_coronavirus)
+- **Tracking COVID on Twitter.** For a data structures and algorithms course, I used terminal commands to wrangle data and process a year of geotagged 2020 tweets and chart how coronavirus-related hashtags spread across countries and languages. See it here on [GitHub](https://github.com/thomasworth27/twitter_coronavirus)
 - **Spying from space.** For a course on technology and international politics, I wrote a research paper on U.S. reconnaissance satellites during the Cold War and how they changed what states could know about each other.
 
 ## The Team
